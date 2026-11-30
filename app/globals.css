@@ -2369,7 +2369,7 @@ select.filter-control:not([multiple])[size='1'] {
   margin: 0 0 var(--space-md);
 }
 
-/* Long-form policy content keeps the shared inner-page hero. */
+/* Long-form policy content and text heroes share the same reading width. */
 .privacy-page__main {
   padding-top: 24px;
 }
@@ -3662,6 +3662,10 @@ summary:focus-visible,
 }
 .editorial-hero__copy {
   min-width: 0;
+}
+.editorial-hero--text .editorial-hero__inner {
+  display: block;
+  max-width: 70ch;
 }
 
 .editorial-hero__line {

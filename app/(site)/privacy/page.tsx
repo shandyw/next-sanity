@@ -11,6 +11,7 @@ export default async function Privacy() {
   return (
     <main id="main" className="privacy-page__main container">
       <EditorialHero
+        layout="text"
         title="Privacy"
         intro="Information about forms, saved items, and links to other websites."
       />

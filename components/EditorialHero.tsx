@@ -32,7 +32,7 @@ export async function EditorialHero({
   disclaimer?: ReactNode;
   cta?: { label: string; href: string };
   scriptAccent?: string;
-  layout?: 'portrait' | 'landscape' | 'video';
+  layout?: 'portrait' | 'landscape' | 'video' | 'text';
   mainPhoto?: ContentPhoto;
   smallPhoto?: ContentPhoto;
   landscapePhoto?: ContentPhoto;
@@ -44,7 +44,11 @@ export async function EditorialHero({
   const video = !media && layout === 'video' ? safeBackgroundVideoUrl(videoSrc) : undefined;
   const landscape = !media && layout === 'landscape';
   const images =
-    media || landscape || video || (mainPhoto?.asset?._ref && smallPhoto?.asset?._ref)
+    layout === 'text' ||
+    media ||
+    landscape ||
+    video ||
+    (mainPhoto?.asset?._ref && smallPhoto?.asset?._ref)
       ? []
       : await getHeroImages(stegaClean(title));
   const accentIndex =
@@ -72,7 +76,7 @@ export async function EditorialHero({
   };
   return (
     <section
-      className={`editorial-hero${emphasis ? ' editorial-hero--emphasized' : ''}${landscape ? ' editorial-hero--landscape' : ''}${video ? ' editorial-hero--video' : ''}`}
+      className={`editorial-hero${emphasis ? ' editorial-hero--emphasized' : ''}${landscape ? ' editorial-hero--landscape' : ''}${video ? ' editorial-hero--video' : ''}${layout === 'text' ? ' editorial-hero--text' : ''}`}
       aria-labelledby="heroHeading"
       data-copy-tone={video ? copyTone : undefined}
     >
@@ -124,53 +128,55 @@ export async function EditorialHero({
             </a>
           )}
         </div>
-        {media || (!video && (
-          <div
-            className={`editorial-hero__collage${landscape ? ' editorial-hero__collage--landscape' : ''}`}
-          >
-            {landscape ? (
-              <figure
-                className="editorial-hero__photo editorial-hero__photo--landscape"
-                data-hero-part="main-photo"
+        {layout !== 'text' &&
+          (media ||
+            (!video && (
+              <div
+                className={`editorial-hero__collage${landscape ? ' editorial-hero__collage--landscape' : ''}`}
               >
-                {landscapePhoto?.asset?._ref || !landscapeFallbackSrc ? (
-                  <ContentImage
-                    image={landscapePhoto}
-                    width={1400}
-                    height={1000}
-                    preserveFullImage
-                    sizes="(max-width: 767px) 90vw, 52vw"
-                    priority
-                  />
+                {landscape ? (
+                  <figure
+                    className="editorial-hero__photo editorial-hero__photo--landscape"
+                    data-hero-part="main-photo"
+                  >
+                    {landscapePhoto?.asset?._ref || !landscapeFallbackSrc ? (
+                      <ContentImage
+                        image={landscapePhoto}
+                        width={1400}
+                        height={1000}
+                        preserveFullImage
+                        sizes="(max-width: 767px) 90vw, 52vw"
+                        priority
+                      />
+                    ) : (
+                      <Image
+                        src={landscapeFallbackSrc}
+                        alt=""
+                        width={1400}
+                        height={934}
+                        sizes="(max-width: 767px) 90vw, 52vw"
+                        priority
+                      />
+                    )}
+                  </figure>
                 ) : (
-                  <Image
-                    src={landscapeFallbackSrc}
-                    alt=""
-                    width={1400}
-                    height={934}
-                    sizes="(max-width: 767px) 90vw, 52vw"
-                    priority
-                  />
+                  <>
+                    <figure
+                      className="editorial-hero__photo editorial-hero__photo--main"
+                      data-hero-part="main-photo"
+                    >
+                      {photo(mainPhoto, images[0], true)}
+                    </figure>
+                    <figure
+                      className="editorial-hero__photo editorial-hero__photo--small"
+                      data-hero-part="small-photo"
+                    >
+                      {photo(smallPhoto, images[1] || images[0], false)}
+                    </figure>
+                  </>
                 )}
-              </figure>
-            ) : (
-              <>
-                <figure
-                  className="editorial-hero__photo editorial-hero__photo--main"
-                  data-hero-part="main-photo"
-                >
-                  {photo(mainPhoto, images[0], true)}
-                </figure>
-                <figure
-                  className="editorial-hero__photo editorial-hero__photo--small"
-                  data-hero-part="small-photo"
-                >
-                  {photo(smallPhoto, images[1] || images[0], false)}
-                </figure>
-              </>
-            )}
-          </div>
-        ))}
+              </div>
+            )))}
       </HeroEntrance>
     </section>
   );
