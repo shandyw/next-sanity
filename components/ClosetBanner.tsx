@@ -16,7 +16,7 @@ export function ClosetBanner({
   const Heading = headingLevel;
 
   return (
-    <section className="closet-banner" aria-labelledby="closet-banner-title">
+    <section className="closet-banner container" aria-labelledby="closet-banner-title">
       <div className="closet-banner__copy">
         <p className="closet-banner__eyebrow">Lets Go</p>
         <Heading id="closet-banner-title">Shop My Closet</Heading>

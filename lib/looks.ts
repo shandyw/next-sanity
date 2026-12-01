@@ -2,9 +2,9 @@ import 'server-only';
 import { cache } from 'react';
 import { draftMode } from 'next/headers';
 import { stegaClean } from 'next-sanity';
-import { ordinaryAmazonUrl, associatesActive, validAmazonAffiliateUrl } from './amazon';
 import { configured, fetchContent } from './sanity';
-import type { ContentPhoto, Settings } from './types';
+import type { ContentPhoto } from './types';
+export { findAmazonLink } from './find-amazon-link';
 
 type ImageEntry = {
   image?: ContentPhoto;
@@ -18,16 +18,22 @@ type ImageEntry = {
 export type LookFind = {
   _id: string;
   title: string;
+  editorialTitle?: string;
+  description?: string;
+  asin?: string;
+  category?: { title?: string; slug?: string };
   experienceStatus?: 'notTested' | 'received' | 'tested';
   amazonUrl?: string;
   affiliateUrl?: string;
   affiliateShortLinkVerified?: boolean;
+  linkStatus?: 'unchecked' | 'healthy' | 'needsReview' | 'unavailable';
   productImages?: ImageEntry[];
 };
 
 export type LookItem = {
   _key: string;
   role?: string;
+  placementRole?: 'essential' | 'alternative';
   stylingNote?: string;
   hotspot?: { x?: number; y?: number };
   find?: LookFind;
@@ -62,8 +68,8 @@ export function lookOccasionLabel(value?: string) {
 const lookFields = `_id,title,"slug":slug.current,description,occasion,publishedAt,
   coverImage{image,alt,sourceKind},
   variations[]{image{image,alt,sourceKind}},
-  items[]{_key,role,stylingNote,hotspot,
-    "find":find->{_id,title,experienceStatus,amazonUrl,affiliateUrl,affiliateShortLinkVerified,
+  items[]{_key,role,placementRole,stylingNote,hotspot,
+    "find":find->{_id,title,editorialTitle,description,asin,"category":category->{title,"slug":slug.current},experienceStatus,amazonUrl,affiliateUrl,affiliateShortLinkVerified,linkStatus,
       "productImages":productImages[approvalStatus == "approved" && sourceKind in ["original","licensed"] && (sourceKind != "licensed" || defined(sourceCredit))]{image,alt,approvalStatus,sourceKind,sourceCredit,selected}}},
   seo{title,description,socialImage}`;
 
@@ -75,6 +81,45 @@ export const getLooks = cache(async (): Promise<Look[]> => {
       | order(publishedAt desc, _id asc){${lookFields}}`,
     { preview },
   );
+});
+
+/** Saved Items never includes draft content, even while an editor is previewing. */
+export const getPublishedLooks = cache(async (): Promise<Look[]> =>
+  configured
+    ? fetchContent<Look[]>(
+        `*[_type == "look" && defined(slug.current) && defined(publishedAt) && publishedAt <= now()]
+          | order(publishedAt desc, _id asc){${lookFields}}`,
+        {},
+        false,
+      )
+    : [],
+);
+
+export const getPublishedFinds = cache(async (): Promise<LookFind[]> =>
+  configured
+    ? fetchContent<LookFind[]>(
+        `*[_type == "find" && defined(title)] | order(title asc, _id asc){
+          _id,title,editorialTitle,description,asin,
+          "category":category->{title,"slug":slug.current},
+          experienceStatus,amazonUrl,affiliateUrl,affiliateShortLinkVerified,linkStatus
+        }`,
+        {},
+        false,
+      )
+    : [],
+);
+
+export const getPublishedSaveableIds = cache(async (): Promise<string[]> => {
+  if (!configured) return [];
+  const result = await fetchContent<{ finds: string[]; looks: string[] }>(
+    `{
+      "finds": *[_type == "find" && defined(title)]._id,
+      "looks": *[_type == "look" && defined(slug.current) && defined(publishedAt) && publishedAt <= now()]._id
+    }`,
+    {},
+    false,
+  );
+  return [...result.finds, ...result.looks];
 });
 
 export async function getLook(slug: string) {
@@ -110,21 +155,15 @@ export function lookImage(look: Look) {
   );
 }
 
+export function lookImageSource(look: Look) {
+  const entry = displayableLookImage(look.coverImage)
+    ? look.coverImage
+    : look.variations?.find((variation) => displayableLookImage(variation.image))?.image;
+  return entry?.sourceKind;
+}
+
 export function findImage(find?: LookFind) {
   const images = (find?.productImages || []).filter((entry) => entry.sourceKind !== 'aiGenerated');
   const selected = images.find((entry) => entry.selected && approvedImage(entry));
   return approvedImage(selected) || approvedImage(images.find((entry) => approvedImage(entry)));
-}
-
-export function findAmazonLink(find: LookFind, settings: Settings) {
-  if (associatesActive(settings)) {
-    const affiliate = validAmazonAffiliateUrl(
-      find.affiliateUrl,
-      settings.amazonAssociates?.tag,
-      find.affiliateShortLinkVerified,
-    );
-    if (affiliate) return { href: affiliate, affiliate: true };
-  }
-  const ordinary = ordinaryAmazonUrl(find.amazonUrl || find.affiliateUrl);
-  return ordinary ? { href: ordinary, affiliate: false } : undefined;
 }

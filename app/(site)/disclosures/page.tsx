@@ -14,6 +14,7 @@ export default async function Disclosures() {
   return (
     <main id="main" className="container">
       <EditorialHero
+        layout="text"
         title="Disclosures & editorial approach"
         intro="What I’ve tried, what’s on my radar, and how shopping links work."
       />

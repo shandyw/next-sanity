@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import localFont from 'next/font/local';
+import Script from 'next/script';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import { siteUrl } from '@/lib/seo';
+import { BodyPageClass } from '@/components/BodyPageClass';
 const bodyFont = localFont({
   src: '../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2',
   variable: '--font-montserrat',
@@ -36,8 +39,26 @@ export const metadata: Metadata = {
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bodyFont.variable} ${editorialSerif.variable} ${editorialScript.variable}`}>
+    <html
+      lang="en"
+      className={`${bodyFont.variable} ${editorialSerif.variable} ${editorialScript.variable}`}
+    >
       <body>
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-KGRT7XBK"
+          strategy="afterInteractive"
+        />
+        <Suspense fallback={null}>
+          <BodyPageClass />
+        </Suspense>
         {children}
         <SpeedInsights />
       </body>
