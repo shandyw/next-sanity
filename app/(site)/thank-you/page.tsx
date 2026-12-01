@@ -1,10 +1,9 @@
-import { pageMetadata } from '@/lib/seo';
+import { getPageMetadata } from '@/lib/metadata';
 import { EditorialHero } from '@/components/EditorialHero';
 
-export const metadata = {
-  ...pageMetadata('Thank You!', 'Newsletter signup confirmation.', '/thank-you'),
-  robots: { index: false, follow: true },
-};
+export async function generateMetadata() {
+  return getPageMetadata('Thank You!', 'Newsletter signup confirmation.', '/thank-you', true);
+}
 
 export default function ThankYou() {
   return (

@@ -1,0 +1,109 @@
+{
+  "baseline": {
+    "passed": 90,
+    "failed": 19
+  },
+  "phase2FullRun": {
+    "passed": 95,
+    "failed": 20
+  },
+  "baselineFailuresStillPresent": [
+    {
+      "file": "tests/browser/curtain-reveal.spec.ts",
+      "test": "curtain alignment, keyboard endpoints and accessible controls at 1440px"
+    },
+    {
+      "file": "tests/browser/curtain-reveal.spec.ts",
+      "test": "curtain alignment, keyboard endpoints and accessible controls at 320px"
+    },
+    {
+      "file": "tests/browser/curtain-reveal.spec.ts",
+      "test": "curtain alignment, keyboard endpoints and accessible controls at 390px"
+    },
+    {
+      "file": "tests/browser/curtain-reveal.spec.ts",
+      "test": "homepage uses new composition; interior pages retain the existing hero"
+    },
+    {
+      "file": "tests/browser/curtain-reveal.spec.ts",
+      "test": "intro completes once, retains instruction and does not replay after rerender"
+    },
+    {
+      "file": "tests/browser/curtain-reveal.spec.ts",
+      "test": "intro tugs once without dismissing instruction; interaction cancels immediately"
+    },
+    {
+      "file": "tests/browser/editorial-design.spec.ts",
+      "test": "editorial homepage layout, labels, keyboard and contrast at 1440px"
+    },
+    {
+      "file": "tests/browser/editorial-design.spec.ts",
+      "test": "editorial homepage layout, labels, keyboard and contrast at 320px"
+    },
+    {
+      "file": "tests/browser/editorial-design.spec.ts",
+      "test": "editorial homepage layout, labels, keyboard and contrast at 390px"
+    },
+    {
+      "file": "tests/browser/editorial-design.spec.ts",
+      "test": "editorial homepage layout, labels, keyboard and contrast at 768px"
+    },
+    {
+      "file": "tests/browser/email-feedback.spec.ts",
+      "test": "email feedback in newsletter and review request at 1440px"
+    },
+    {
+      "file": "tests/browser/email-feedback.spec.ts",
+      "test": "email feedback in newsletter and review request at 390px"
+    },
+    {
+      "file": "tests/browser/hero-mobile-order.spec.ts",
+      "test": "hero image appears before copy at 320px"
+    },
+    {
+      "file": "tests/browser/hero-mobile-order.spec.ts",
+      "test": "hero image appears before copy at 390px"
+    },
+    {
+      "file": "tests/browser/home-looks-carousel.spec.ts",
+      "test": "homepage Looks keep the intended card width and navigation at each breakpoint"
+    },
+    {
+      "file": "tests/browser/phase2b.spec.ts",
+      "test": "Shop the Looks and Vinted destinations work on desktop and mobile"
+    },
+    {
+      "file": "tests/browser/shared-hero.spec.ts",
+      "test": "shared hero across public pages at 1440px"
+    },
+    {
+      "file": "tests/browser/shared-hero.spec.ts",
+      "test": "shared hero across public pages at 320px"
+    },
+    {
+      "file": "tests/browser/shared-hero.spec.ts",
+      "test": "shared hero across public pages at 390px"
+    }
+  ],
+  "additionalFullRunFailures": [
+    {
+      "file": "tests/browser/phase2b.spec.ts",
+      "test": "a published Look can be opened, saved, and revisited"
+    }
+  ],
+  "followUp": "Additional Look title case passed in isolation, then ten repeats after a title readiness assertion before axe. Full suite not repeated after that test-only change.",
+  "unitTests": {
+    "passed": 96,
+    "failed": 0
+  },
+  "seoBrowserDevelopment": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  "seoBrowserLocalProduction": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  }
+}

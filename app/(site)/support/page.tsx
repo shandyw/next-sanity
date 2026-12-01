@@ -1,14 +1,16 @@
 import { getSettings } from '@/lib/content';
 import { giftListUrl } from '@/lib/urls';
-import { pageMetadata } from '@/lib/seo';
+import { getPageMetadata } from '@/lib/metadata';
 import { EditorialHero } from '@/components/EditorialHero';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 
-export const metadata = pageMetadata(
-  'Support the Reviews',
-  'Help supply future CurvyGirlReviews try-ons through my review gift list.',
-  '/support',
-);
+export async function generateMetadata() {
+  return getPageMetadata(
+    'Support the Reviews',
+    'Help supply future CurvyGirlReviews try-ons through my review gift list.',
+    '/support',
+  );
+}
 export default async function Page() {
   const settings = await getSettings();
   const wishlist = giftListUrl(settings.reviewWishlistUrl);

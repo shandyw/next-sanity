@@ -4,7 +4,15 @@ import { ArrowIcon } from './ArrowIcon';
 
 type PhotoItem = { label: string; content: ReactNode; thumbnail: ReactNode };
 
-export function ReviewMedia({ items, video }: { items: PhotoItem[]; video?: ReactNode }) {
+export function ReviewMedia({
+  items,
+  video,
+  videoLabel = 'Watch the review video',
+}: {
+  items: PhotoItem[];
+  video?: ReactNode;
+  videoLabel?: string;
+}) {
   const [active, setActive] = useState(0);
   const [videoOpen, setVideoOpen] = useState(false);
   const [canScrollBack, setCanScrollBack] = useState(false);
@@ -102,13 +110,13 @@ export function ReviewMedia({ items, video }: { items: PhotoItem[]; video?: Reac
               <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" />
               <path d="m10 8 6 4-6 4V8Z" fill="currentColor" />
             </svg>
-            <span>Watch me try it on</span>
+            <span>{videoLabel}</span>
             <ArrowIcon className="review-story__watch-arrow" />
           </button>
           <dialog
             ref={dialog}
             className="review-story__video-dialog"
-            aria-label="Watch my try-on video"
+            aria-label={videoLabel}
             onClose={closeVideo}
             onClick={(event) => {
               if (event.target === dialog.current) dialog.current.close();

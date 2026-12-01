@@ -1,35 +1,24 @@
-import type { MetadataRoute } from 'next';
-import { publishedSitemapDocuments } from '@/lib/content';
-import { getLooks } from '@/lib/looks';
-import { siteUrl } from '@/lib/seo';
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const root = siteUrl();
-  if (!root) return [];
-  const [documents, looks] = await Promise.all([publishedSitemapDocuments(), getLooks()]);
-  return [
-    ...[
-      '/',
-      '/about',
-      '/reviews',
-      '/blog',
-      '/shop',
-      '/shop/closet',
-      '/support',
-      '/my-faves',
-      '/privacy',
-      '/disclosures',
-    ].map((path) => ({
-      url: new URL(path, root).href,
-    })),
-    ...documents
-      .filter((d) => !d.demo)
-      .map((d) => ({
-        url: new URL(`/${d._type === 'review' ? 'reviews' : 'blog'}/${d.slug}`, root).href,
-        lastModified: d.publishedAt,
-      })),
-    ...looks.map((look) => ({
-      url: new URL(`/looks/${look.slug}`, root).href,
-      lastModified: look.publishedAt,
-    })),
-  ];
+import {
+  publishedSitemapDocuments,
+  getPublishedSettings,
+  getPublishedClothingCategories,
+} from '@/lib/content';
+import { getPublishedLooks } from '@/lib/looks';
+import { buildSitemap } from '@/lib/sitemap';
+
+// Match published-content cache lifetime, including slug changes/deletions.
+export const revalidate = 300;
+export default async function sitemap() {
+  const [documents, looks, settings, categories] = await Promise.all([
+    publishedSitemapDocuments(),
+    getPublishedLooks(),
+    getPublishedSettings(),
+    getPublishedClothingCategories(),
+  ]);
+  return buildSitemap(
+    [...documents, ...looks.map((look) => ({ ...look, _type: 'look' as const }))],
+    settings.defaultSeo?.noindex,
+    categories,
+    documents.filter((d) => d._type === 'review'),
+  );
 }

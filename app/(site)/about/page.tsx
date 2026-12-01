@@ -1,4 +1,4 @@
-import { getContent, demoEnabled } from '@/lib/content';
+import { getContent, demoEnabled, getPublicGuides } from '@/lib/content';
 import { ContentImage } from '@/components/ContentImage';
 import { EditorialHero } from '@/components/EditorialHero';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -8,12 +8,14 @@ import {
   ShannequinMeasurementList,
 } from '@/components/ShannequinMeasurements';
 import { RequestBanner } from '@/components/RequestBanner';
-import { pageMetadata } from '@/lib/seo';
-export const metadata = pageMetadata(
-  'About CurvyGirlReviews',
-  'Meet Shandy, the woman behind the honest size 16–18 fashion reviews.',
-  '/about',
-);
+import { getPageMetadata } from '@/lib/metadata';
+export async function generateMetadata() {
+  return getPageMetadata(
+    'About CurvyGirlReviews',
+    'Meet Shandy, the woman behind the honest size 16–18 fashion reviews.',
+    '/about',
+  );
+}
 const defaultPromises = [
   { title: 'Real-life fit', description: 'How it sits, stretches, and feels on a body like mine.' },
   {
@@ -23,7 +25,8 @@ const defaultPromises = [
   { title: 'Clothes worth your time', description: 'A closer look before you spend your money.' },
 ];
 export default async function About() {
-  const content = await getContent('aboutPage');
+  const [content, guides] = await Promise.all([getContent('aboutPage'), getPublicGuides()]);
+  const methodology = guides.find((guide) => guide.articleKind === 'methodology');
   return (
     <>
       <Breadcrumbs
@@ -84,7 +87,24 @@ export default async function About() {
                     {p}
                   </p>
                 ))}
+                <p className="body-sm">
+                  Wondering what is personally worn, shown on Shannequin or picked as an untested
+                  Find?{' '}
+                  <a href="/disclosures" className="text-link">
+                    Read my review and affiliate disclosures.
+                  </a>
+                </p>
                 <div className="about-page__measurement-hint">
+                  {methodology && (
+                    <p>
+                      <a
+                        className="text-link"
+                        href={`/blog/${encodeURIComponent(methodology.slug)}`}
+                      >
+                        How I review clothes
+                      </a>
+                    </p>
+                  )}
                   {content.portrait?.asset?._ref && (
                     <div className="shannequin__measurement-hint">
                       <span aria-hidden="true">+</span>

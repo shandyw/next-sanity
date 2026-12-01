@@ -6,14 +6,14 @@ import { WishlistButton } from '@/components/WishlistButton';
 import { ShopOccasionDropdown } from '@/components/ShopOccasionDropdown';
 import { getLooks, lookImage, lookOccasionLabel, lookOccasionLabels } from '@/lib/looks';
 import type { SearchParams } from '@/lib/types';
-import { pageMetadata } from '@/lib/seo';
+import { getPageMetadata } from '@/lib/metadata';
 
 type Props = { searchParams: Promise<SearchParams> };
 
 export async function generateMetadata({ searchParams }: Props) {
-  return pageMetadata(
-    'Shop the Looks',
-    'Browse editorial outfits and discover shoppable Amazon Finds.',
+  return getPageMetadata(
+    'Plus-Size Outfit Ideas',
+    'Explore plus-size outfit ideas, occasion-based styling inspiration and shoppable Amazon Finds. Reviews identify any firsthand fit experience.',
     '/shop',
     Boolean((await searchParams).occasion),
   );
@@ -37,7 +37,7 @@ export default async function ShopPage({ searchParams }: Props) {
         <header className="looks-heading">
           <p className="eyebrow">SHOP</p>
           <h1>Shop the Looks</h1>
-          <p>Outfits, ideas, and Finds to make them your own.</p>
+          <p>Plus-size outfit ideas, styling inspiration and Amazon Finds to make them your own.</p>
         </header>
         <nav className="cgr-filters" aria-label="Filter Looks by occasion">
           <Link className="btn btn-filter" href="/shop" aria-current={!active ? 'page' : undefined}>

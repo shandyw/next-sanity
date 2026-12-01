@@ -1,11 +1,13 @@
 import { EditorialHero } from '@/components/EditorialHero';
 import { getSettings } from '@/lib/content';
-import { pageMetadata } from '@/lib/seo';
-export const metadata = pageMetadata(
-  'Privacy',
-  'How CurvyGirlReviews handles form submissions, browser storage and outgoing retailer links.',
-  '/privacy',
-);
+import { getPageMetadata } from '@/lib/metadata';
+export async function generateMetadata() {
+  return getPageMetadata(
+    'Privacy',
+    'How CurvyGirlReviews handles form submissions, browser storage and outgoing retailer links.',
+    '/privacy',
+  );
+}
 export default async function Privacy() {
   const settings = await getSettings();
   return (

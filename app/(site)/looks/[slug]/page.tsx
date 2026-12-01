@@ -5,7 +5,9 @@ import { ContentImage } from '@/components/ContentImage';
 import { WishlistButton } from '@/components/WishlistButton';
 import { AMAZON_DISCLOSURE } from '@/lib/amazon';
 import { findAsin } from '@/lib/finds';
-import { getSettings } from '@/lib/content';
+import { getSettings, getDocuments } from '@/lib/content';
+import { reviewsForLook } from '@/lib/related-content';
+import { CardGrid } from '@/components/CardGrid';
 import {
   findAmazonLink,
   getLook,
@@ -20,7 +22,7 @@ import {
   groupLookItems,
   relatedLooks,
 } from '@/lib/look-presentation';
-import { pageMetadata, socialImageUrl } from '@/lib/seo';
+import { getPageMetadata } from '@/lib/metadata';
 import { ArrowIcon } from '@/components/ArrowIcon';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import type { LookItem, LookFind } from '@/lib/looks';
@@ -90,27 +92,23 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const look = await getLook(slug);
   if (!look) return { title: 'Look not found', robots: { index: false } };
-  const metadata = pageMetadata(
-    look.seo?.title || look.title,
-    look.seo?.description || look.description || look.title,
-    `/looks/${slug}`,
+  return getPageMetadata(
+    /plus[\s-]?size/i.test(look.title) ? look.title : `${look.title} — Plus-Size Outfit Inspiration`,
+    look.description || look.title,
+    `/looks/${encodeURIComponent(slug)}`,
+    false,
+    { seo: look.seo, image: lookImage(look) },
   );
-  const image = socialImageUrl(look.seo?.socialImage || lookImage(look));
-  return image
-    ? {
-        ...metadata,
-        openGraph: { ...metadata.openGraph, images: [{ url: image, alt: look.title }] },
-      }
-    : metadata;
 }
 
 export default async function LookPage({ params }: Props) {
   const { slug } = await params;
-  const [look, settings, all] = await Promise.all([getLook(slug), getSettings(), getLooks()]);
+  const [look, settings, all, reviews] = await Promise.all([getLook(slug), getSettings(), getLooks(), getDocuments('review')]);
   if (!look) notFound();
   const { essential, alternative } = groupLookItems(look);
   const image = lookImage(look);
   const related = relatedLooks(look, all);
+  const linkedReviews = reviewsForLook(look, reviews);
 
   return (
     <>
@@ -125,7 +123,7 @@ export default async function LookPage({ params }: Props) {
       <div className="flex flex-col">
         <header className="look-detail__header md:flex order-1 items-center justify-between">
           <div>
-            <p className="eyebrow">{lookOccasionLabel(look.occasion)}</p>
+            <p className="eyebrow">Plus-size outfit inspiration · {lookOccasionLabel(look.occasion)}</p>
 
             <h1>{look.title}</h1>
 
@@ -157,6 +155,7 @@ export default async function LookPage({ params }: Props) {
         )}
       </div>
       <div className="look-detail__shopping">
+        <p className="body-sm">Looks offer styling inspiration. Check linked reviews for personal try-ons, mannequin demonstrations and the limits of the fit notes.</p>
         {essential.length || alternative.length ? (
           <p className="affiliate-note">{AMAZON_DISCLOSURE} Links open Amazon in a new tab.</p>
         ) : (
@@ -226,6 +225,10 @@ export default async function LookPage({ params }: Props) {
           </div>
         </section>
       )}
+      {linkedReviews.length > 0 && <section className="look-related" aria-labelledby="look-reviews-heading">
+        <h2 id="look-reviews-heading">Reviews of these pieces</h2>
+        <CardGrid items={linkedReviews} homepage />
+      </section>}
       </main>
     </>
   );

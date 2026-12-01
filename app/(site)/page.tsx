@@ -7,7 +7,7 @@ import { Shannequin } from '@/components/Shannequin';
 import Image from 'next/image';
 // import { RequestBanner } from '@/components/RequestBanner';
 import { Video } from '@/components/Video';
-import { pageMetadata } from '@/lib/seo';
+import { getPageMetadata } from '@/lib/metadata';
 import { ArrowIcon } from '@/components/ArrowIcon';
 import Link from 'next/link';
 import { getLooks, lookImage, lookOccasionLabel } from '@/lib/looks';
@@ -18,19 +18,25 @@ import { HomeFeaturedLook } from '@/components/HomeFeaturedLook';
 import { findCategoryIcon } from '@/lib/look-presentation';
 import { HomeReviewCategories } from '@/components/HomeReviewCategories';
 import { homeReviewCategories } from '@/lib/home-review-categories';
-export const metadata = pageMetadata(
-  'Real Curves. Unfiltered Reviews.',
-  'Honest plus-size fashion reviews, clothing finds, and review requests.',
-  '/',
-);
+import { hasPlaceholderCopy } from '@/lib/editorial';
+export async function generateMetadata() {
+  const settings = await getSettings();
+  return getPageMetadata(
+    settings.defaultSeo?.title || 'Real Curves. Unfiltered Reviews.',
+    settings.defaultSeo?.description ||
+      'Honest plus-size fashion reviews, clothing finds, and review requests.',
+    '/',
+  );
+}
 export default async function Home() {
-  const [content, reviews, about, looks, settings] = await Promise.all([
+  const [content, allReviews, about, looks, settings] = await Promise.all([
     getContent('homepage'),
     getDocuments('review'),
     getContent('aboutPage'),
     getLooks(),
     getSettings(),
   ]);
+  const reviews = allReviews.filter((review) => !hasPlaceholderCopy(review));
   const categories = homeReviewCategories(reviews).map((category) => ({
     ...category,
     media: category.homepageImage?.asset?._ref ? (
@@ -51,9 +57,12 @@ export default async function Home() {
       <EditorialHero
         title={content.heroLine1 || 'Big opinions,'}
         emphasis={`${content.heroEmphasis || 'questionable sizing.'}${content.heroLine2 ? ` ${content.heroLine2}` : ''}`}
-        intro={content.heroIntro || 'Real try-ons. Honest fit notes. A size 16–18 perspective.'}
+        intro={
+          content.heroIntro ||
+          'Real try-ons, Amazon Finds and honest fit notes from a size 16–18 perspective. See how clothes actually fit before you add to cart.'
+        }
         scriptAccent={content.heroScriptAccent ?? 'questionable'}
-        eyebrow="Fashion Reviews"
+        eyebrow="Honest plus-size fashion reviews"
         cta={{ label: 'Explore the Reviews', href: '/reviews' }}
         media={
           <CurtainReveal
@@ -94,7 +103,9 @@ export default async function Home() {
             <div className="home-section-heading">
               <div>
                 <h2 id="home-looks-heading">Shop the Looks</h2>
-                <p className="home-looks-heading__blurb">Outfits for wherever life takes you.</p>
+                <p className="home-looks-heading__blurb">
+                  Plus-size outfit inspiration for wherever life takes you.
+                </p>
               </div>
               <Link className="btn btn-ghost" href="/shop">
                 Browse all Looks

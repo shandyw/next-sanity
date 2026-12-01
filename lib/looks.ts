@@ -3,7 +3,7 @@ import { cache } from 'react';
 import { draftMode } from 'next/headers';
 import { stegaClean } from 'next-sanity';
 import { configured, fetchContent } from './sanity';
-import type { ContentPhoto } from './types';
+import type { ContentPhoto, Seo } from './types';
 export { findAmazonLink } from './find-amazon-link';
 
 type ImageEntry = {
@@ -49,7 +49,7 @@ export type Look = {
   coverImage?: ImageEntry;
   variations?: { image?: ImageEntry }[];
   items?: LookItem[];
-  seo?: { title?: string; description?: string; socialImage?: ContentPhoto };
+  seo?: Seo;
 };
 
 export const lookOccasionLabels: Record<string, string> = {
@@ -71,7 +71,7 @@ const lookFields = `_id,title,"slug":slug.current,description,occasion,published
   items[]{_key,role,placementRole,stylingNote,hotspot,
     "find":find->{_id,title,editorialTitle,description,asin,"category":category->{title,"slug":slug.current},experienceStatus,amazonUrl,affiliateUrl,affiliateShortLinkVerified,linkStatus,
       "productImages":productImages[approvalStatus == "approved" && sourceKind in ["original","licensed"] && (sourceKind != "licensed" || defined(sourceCredit))]{image,alt,approvalStatus,sourceKind,sourceCredit,selected}}},
-  seo{title,description,socialImage}`;
+  seo{title,description,socialImage,noindex,canonicalUrl}`;
 
 export const getLooks = cache(async (): Promise<Look[]> => {
   if (!configured) return [];

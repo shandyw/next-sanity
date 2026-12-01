@@ -3,7 +3,15 @@ import { associatesActive } from '@/lib/amazon';
 import { SubmissionForm } from './SubmissionForm';
 import { SocialLinks } from './SocialLinks';
 import type { Settings } from '@/lib/types';
-export function Footer({ demo, settings }: { demo: boolean; settings: Settings }) {
+export function Footer({
+  demo,
+  settings,
+  hasGuides = false,
+}: {
+  demo: boolean;
+  settings: Settings;
+  hasGuides?: boolean;
+}) {
   return (
     <footer className="site-footer">
       <div className="container footer-bar">
@@ -27,6 +35,11 @@ export function Footer({ demo, settings }: { demo: boolean; settings: Settings }
             <li>
               <a href="/about">About</a>
             </li>
+            {hasGuides && (
+              <li>
+                <a href="/blog">Style & Fit Guides</a>
+              </li>
+            )}
             <li>
               <a href="/support">Support the Reviews</a>
             </li>

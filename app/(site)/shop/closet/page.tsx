@@ -1,12 +1,14 @@
 import { getSettings } from '@/lib/content';
 import { ClosetBanner } from '@/components/ClosetBanner';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { pageMetadata } from '@/lib/seo';
-export const metadata = pageMetadata(
-  'Shop My Closet',
-  'Shop clothing, shoes, and accessories from my personal closet on Vinted.',
-  '/shop/closet',
-);
+import { getPageMetadata } from '@/lib/metadata';
+export async function generateMetadata() {
+  return getPageMetadata(
+    'Shop My Closet',
+    'Shop clothing, shoes, and accessories from my personal closet on Vinted.',
+    '/shop/closet',
+  );
+}
 
 export default async function Page() {
   const settings = await getSettings();

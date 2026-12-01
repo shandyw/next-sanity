@@ -30,7 +30,7 @@ export default defineConfig({
                   .items([
                     S.documentTypeListItem('review').title('Reviews'),
                     S.documentTypeListItem('look').title('Shop the Looks'),
-                    S.documentTypeListItem('blogPost').title('Blog Posts'),
+                    S.documentTypeListItem('blogPost').title('Guides & Blog Posts'),
                   ]),
               ),
             S.listItem()
@@ -143,6 +143,24 @@ export default defineConfig({
         title: 'Quick Add Find',
         schemaType: 'find',
         value: { experienceStatus: 'notTested' },
+      },
+      {
+        id: 'fit-guide',
+        title: 'Fit Guide Draft',
+        schemaType: 'blogPost',
+        value: { articleKind: 'fitGuide', seo: { noindex: true } },
+      },
+      {
+        id: 'style-guide',
+        title: 'Style Guide Draft',
+        schemaType: 'blogPost',
+        value: { articleKind: 'styleGuide', seo: { noindex: true } },
+      },
+      {
+        id: 'review-methodology',
+        title: 'Review Methodology Draft',
+        schemaType: 'blogPost',
+        value: { articleKind: 'methodology', methodologyConfirmed: false, seo: { noindex: true } },
       },
     ],
   },

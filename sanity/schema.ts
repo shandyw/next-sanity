@@ -4,11 +4,19 @@ import { generateSeoSlug } from './seo-slug';
 import { measurementAreas } from '../lib/shannequin-measurements';
 import { reviewSections } from '../lib/review-layout';
 import { defineType, defineField, defineArrayMember } from 'sanity';
-import { closetShopUrl, safeBackgroundVideoUrl, safeExternal, safeVideoUrl } from '../lib/urls';
+import {
+  closetShopUrl,
+  safeBackgroundVideoUrl,
+  safeExternal,
+  safeVideoUrl,
+  safeInternalHref,
+} from '../lib/urls';
+import { writtenText } from '../lib/content-architecture';
 import { amazonSettingsField } from './amazon-fields';
 import { aiFashionModel } from './ai-fashion-model/schema';
 import { fitCheck } from './fit-check/schema';
 import { ReviewTitleInput } from './reviews/ReviewTitleInput';
+import { validCanonicalOverride } from '../lib/seo';
 const reviewCatalogFields = [
   defineField({
     name: 'readerProvided',
@@ -131,16 +139,43 @@ const seo = defineType({
       name: 'title',
       title: 'SEO title',
       type: 'string',
-      validation: (r) => r.max(70),
+      description:
+        'Optional. Uses the editorial title when blank. Aim for a clear, specific title; the site name is appended automatically.',
+      validation: (r) => r.max(70).warning(),
     }),
     defineField({
       name: 'description',
       title: 'SEO description',
       type: 'text',
       rows: 3,
-      validation: (r) => r.max(180),
+      description:
+        'Optional. Summarize the real page content; the introduction is used when blank. Around 140–165 characters is a useful preview guide, not a search requirement.',
+      validation: (r) => r.max(180).warning(),
     }),
     image('socialImage', 'Social sharing image'),
+    defineField({
+      name: 'noindex',
+      title: 'Exclude from search indexing',
+      type: 'boolean',
+      initialValue: false,
+      description:
+        'Optional. Keeps the page accessible but asks search engines not to index it and excludes it from the sitemap. In Site Settings this applies to the whole site.',
+    }),
+    defineField({
+      name: 'canonicalUrl',
+      title: 'Exceptional canonical URL',
+      type: 'url',
+      hidden: ({ document }) => document?._type === 'siteSettings',
+      description:
+        'Usually leave blank for the page’s own URL. For a genuine duplicate, enter the preferred absolute HTTPS URL (including another domain when intentional). No query, fragment or credentials. Non-self-canonical pages leave the sitemap.',
+      validation: (r) =>
+        r.custom((value) => {
+          if (!value) return true;
+          return validCanonicalOverride(value)
+            ? true
+            : 'Use an absolute HTTPS URL without credentials, query parameters or a fragment.';
+        }),
+    }),
   ],
 });
 const body = defineType({
@@ -171,7 +206,20 @@ const body = defineType({
                 name: 'href',
                 type: 'url',
                 title: 'URL',
-                validation: (r) => r.required().uri({ scheme: ['https', 'mailto'] }),
+                description: 'Use /reviews/... or /blog/... for internal links, or an HTTPS URL.',
+                validation: (r) =>
+                  r
+                    .required()
+                    .uri({ scheme: ['https', 'mailto'], allowRelative: true })
+                    .custom((value) =>
+                      !value ||
+                      (typeof value === 'string' &&
+                        (safeInternalHref(value) ||
+                          safeExternal(value) ||
+                          value.startsWith('mailto:')))
+                        ? true
+                        : 'Use a safe site-relative path, HTTPS URL or email link.',
+                    ),
               },
               defineField({
                 name: 'affiliate',
@@ -282,8 +330,8 @@ const review = defineType({
               : 'Use the exact ending phrase of the full title.',
           ),
     }),
-    ...articleFields.filter((field) =>
-      !['experienceStatus', 'title', 'body', 'author'].includes(field.name),
+    ...articleFields.filter(
+      (field) => !['experienceStatus', 'title', 'body', 'author'].includes(field.name),
     ),
     defineField({
       name: 'reviewSections',
@@ -468,11 +516,43 @@ const review = defineType({
 });
 const blog = defineType({
   name: 'blogPost',
-  title: 'Blog post',
+  title: 'Guide or blog post',
   type: 'document',
   fields: [
     ...articleFields,
+    defineField({
+      name: 'articleKind',
+      title: 'Article type',
+      type: 'string',
+      initialValue: 'story',
+      options: {
+        list: [
+          { title: 'Fashion story / existing blog post', value: 'story' },
+          { title: 'Fit guide', value: 'fitGuide' },
+          { title: 'Style guide', value: 'styleGuide' },
+          { title: 'How I Review / methodology', value: 'methodology' },
+        ],
+      },
+      description:
+        'Uses the existing /blog URL. Guides need an original introduction and written content; existing posts keep working without this field.',
+    }),
+    defineField({
+      name: 'methodologyConfirmed',
+      title: 'I have verified these are my actual review practices',
+      type: 'boolean',
+      initialValue: false,
+      hidden: ({ document }) => document?.articleKind !== 'methodology',
+      description:
+        'Do not present planned tests, invented acquisition practices or unverified promises as current methodology.',
+      validation: (r) =>
+        r.custom((value, context) =>
+          context.document?.articleKind !== 'methodology' || value === true
+            ? true
+            : 'Confirm the actual review practices before publishing this methodology article.',
+        ),
+    }),
     refs('categories', 'blogCategory', 'Blog categories'),
+    refs('clothingCategories', 'clothingCategory', 'Clothing categories covered'),
     refs('relatedReviews', 'review', 'Related reviews'),
   ],
 });
@@ -494,6 +574,44 @@ const named = (name: string, label: string, alphabetical = false) =>
               validation: (r) => r.max(300),
             }),
             image('homepageImage', 'Homepage category image'),
+            defineField({
+              name: 'landingPage',
+              title: 'Category editorial page (optional)',
+              type: 'object',
+              description:
+                'Uses /reviews/category/[slug]. Public only when enabled, with original introduction/advice and a genuine published review in this category. No empty grid pages are created.',
+              fields: [
+                defineField({
+                  name: 'enabled',
+                  title: 'Enable this category editorial page',
+                  type: 'boolean',
+                  initialValue: false,
+                }),
+                defineField({
+                  name: 'intro',
+                  title: 'Original category introduction',
+                  type: 'text',
+                  rows: 3,
+                }),
+                defineField({
+                  name: 'guidance',
+                  title: 'Original fit or shopping advice',
+                  type: 'richText',
+                }),
+                defineField({ name: 'seo', title: 'Search and sharing', type: 'seo' }),
+              ],
+              validation: (r) =>
+                r.custom((value) =>
+                  !value?.enabled ||
+                  (typeof value.intro === 'string' &&
+                    value.intro.trim() &&
+                    writtenText(
+                      value.guidance as import('@portabletext/types').PortableTextBlock[],
+                    ))
+                    ? true
+                    : 'Add an original introduction and written advice before enabling this page.',
+                ),
+            }),
           ]
         : []),
     ],
@@ -807,6 +925,17 @@ const settings = defineType({
     }),
     defineField({ name: 'contactDetails', title: 'Shared contact details', type: 'text' }),
     defineField({ name: 'defaultSeo', title: 'Default SEO', type: 'seo' }),
+    defineField({
+      name: 'titleTemplate',
+      title: 'Page title template',
+      type: 'string',
+      description:
+        'Optional. Include %s once for the page title, e.g. %s | CurvyGirlReviews. Existing titles remain the default when blank.',
+      validation: (r) =>
+        r.custom((value) =>
+          !value || value.split('%s').length === 2 ? true : 'Include %s exactly once.',
+        ),
+    }),
   ],
 });
 export const schemaTypes = [

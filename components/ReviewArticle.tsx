@@ -1,3 +1,5 @@
+import { articleStructuredData } from '@/lib/structured-data';
+import { JsonLd } from './JsonLd';
 import { acknowledgment } from '@/lib/acknowledgment';
 import { EditorialLink } from './EditorialLink';
 import { AffiliateDisclosure } from './AffiliateDisclosure';
@@ -22,6 +24,17 @@ import { ShannequinFitCheck } from './ShannequinFitCheck';
 import { WishlistButton } from './WishlistButton';
 import { acquisitionDisclosure } from '@/lib/review-transparency';
 import { reviewAmazonCta } from '@/lib/review-cta';
+import {
+  editorialAuthor,
+  editorialTitle,
+  reviewSizeLabel,
+  reviewVideoLabel,
+  hasPlaceholderCopy,
+} from '@/lib/editorial';
+import { relatedReviewsFor, looksForReview } from '@/lib/related-content';
+import { getLooks } from '@/lib/looks';
+import { guidesForReview } from '@/lib/content-architecture';
+import { GuideLinks } from './GuideLinks';
 
 function Copy({
   value,
@@ -70,14 +83,19 @@ export async function ReviewArticle({
   document: DocumentContent;
   returnTo: string;
 }) {
-  const [aboutPage, settings] = await Promise.all([getContent('aboutPage'), getSettings()]);
+  const layoutPreview = !!d.demo || hasPlaceholderCopy(d);
+  const presentation = layoutPreview ? { ...d, demo: true } : d;
+  const [aboutPage, settings, reviews, looks, posts] = await Promise.all([
+    getContent('aboutPage'),
+    getSettings(),
+    layoutPreview ? Promise.resolve([]) : getDocuments('review'),
+    !layoutPreview && d.primaryFind ? getLooks() : Promise.resolve([]),
+    layoutPreview ? Promise.resolve([]) : getDocuments('blogPost'),
+  ]);
   void returnTo;
-  const relatedSlugs = new Set(d.relatedReviews?.map((review) => review.slug) || []);
-  const related = relatedSlugs.size
-    ? (await getDocuments('review')).filter(
-        (review) => review._id !== d._id && relatedSlugs.has(review.slug),
-      )
-    : [];
+  const related = relatedReviewsFor(d, reviews);
+  const relatedLooks = looksForReview(d, looks);
+  const author = editorialAuthor(d);
   const photos = reviewPhotos(d);
   const photoItems = photos.map((photo, index) => ({
     label: photo.caption || (index === 0 ? 'Full look' : `Detail ${index}`),
@@ -102,16 +120,17 @@ export async function ReviewArticle({
       content: <ContentImage width={800} height={1000} />,
       thumbnail: <span />,
     });
-  const title = stegaClean(d.title);
+  const title = stegaClean(editorialTitle(d));
   const accent = stegaClean(d.titleAccent || '');
   const accentValid = !!accent && title.endsWith(accent);
   const sections = reviewSections.filter(({ key }) => d.reviewSections?.[key]?.copy?.length);
   const firstImpression = sections.find(({ key }) => key === 'firstImpression');
   const remainingSections = sections.filter(({ key }) => key !== 'firstImpression');
   const primaryFind = d.primaryFind;
-  const findLink = primaryFind ? findAmazonLink(primaryFind, settings) : undefined;
+  const findLink =
+    !layoutPreview && primaryFind ? findAmazonLink(primaryFind, settings) : undefined;
   const shopLabel = reviewAmazonCta(primaryFind?.category || d.categories?.[0]);
-  const acquisition = acquisitionDisclosure(d);
+  const acquisition = layoutPreview ? undefined : acquisitionDisclosure(d);
   const finalVerdict = d.finalVerdict?.trim() ? (
     <div className="review-story__final-verdict">
       <p>The verdict:</p>
@@ -140,17 +159,7 @@ export async function ReviewArticle({
     </>
   );
   const root = siteUrl();
-  const structured =
-    root && !d.demo
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'Article',
-          headline: d.title,
-          description: d.excerpt,
-          ...(d.publishedAt ? { datePublished: d.publishedAt } : {}),
-          mainEntityOfPage: new URL(`/reviews/${d.slug}`, root).href,
-        }
-      : undefined;
+  const structured = root ? articleStructuredData(d, '/reviews', root) : undefined;
   return (
     <main id="main" className="review-story">
       <article className="container">
@@ -163,10 +172,15 @@ export async function ReviewArticle({
                   <span className="review-story__accent">{accent}</span>
                 </>
               ) : (
-                d.title
+                title
               )}
             </h1>
             <div className="review-story__header-meta">
+              {author && (
+                <div>
+                  Written by <Link href={author.url!}>{author.name}</Link>
+                </div>
+              )}
               {d.publishedAt && (
                 <time dateTime={stegaClean(d.publishedAt)}>
                   {new Date(stegaClean(d.publishedAt)).toLocaleDateString('en-US', {
@@ -180,9 +194,9 @@ export async function ReviewArticle({
             </div>
           </div>
           {acknowledgment(d) && <p className="review-story__acknowledgment">{acknowledgment(d)}</p>}
-          {d.demo && (
+          {layoutPreview && (
             <p className="review-story__sample">
-              Illustrative review — fictional copy and sample photography, not a real product test.
+              Layout preview — placeholder or illustrative copy, not a completed product review.
             </p>
           )}
         </header>
@@ -190,9 +204,15 @@ export async function ReviewArticle({
           <ReviewMedia
             key={`${d._id}-${d.format || 'written'}`}
             items={media}
+            videoLabel={reviewVideoLabel(presentation)}
             video={
               video ? (
-                <Video url={video} captions={d.videoCaptionsUrl} transcript={d.transcript} />
+                <Video
+                  url={video}
+                  title={`${reviewVideoLabel(presentation)}: ${title}`}
+                  captions={d.videoCaptionsUrl}
+                  transcript={d.transcript}
+                />
               ) : undefined
             }
           />
@@ -200,10 +220,28 @@ export async function ReviewArticle({
             <div className="review-story__hero-tags">
               {d.categories?.length ? (
                 <p className="review-story__category">
-                  {d.categories.map((category) => category.title).join(' · ')}
+                  {d.categories.map((category, index) => (
+                    <span key={category._id}>
+                      {index > 0 && ' · '}
+                      {category.slug ? (
+                        <Link
+                          href={`/reviews?category=${encodeURIComponent(category.slug)}`}
+                          aria-label={`Browse ${category.title} reviews`}
+                        >
+                          {category.title}
+                        </Link>
+                      ) : (
+                        category.title
+                      )}
+                    </span>
+                  ))}
                 </p>
               ) : null}
-              {d.sizeWorn && <p className="review-story__size">Size worn: {d.sizeWorn}</p>}
+              {d.sizeWorn && (
+                <p className="review-story__size">
+                  {reviewSizeLabel(presentation)}: {d.sizeWorn}
+                </p>
+              )}
             </div>
             {finalVerdict}
             {d.excerpt && <p className="review-story__intro">{d.excerpt}</p>}
@@ -214,7 +252,7 @@ export async function ReviewArticle({
               </p>
             )}
             {shoppingCta}
-            {primaryFind && !primaryFind._id.startsWith('drafts.') && (
+            {!layoutPreview && primaryFind && !primaryFind._id.startsWith('drafts.') && (
               <div className="review-story__save-product">
                 <WishlistButton
                   id={primaryFind._id}
@@ -224,7 +262,7 @@ export async function ReviewArticle({
                 />
               </div>
             )}
-            {d.experienceStatus && experienceStatus(d) !== 'tested' && (
+            {!layoutPreview && d.experienceStatus && experienceStatus(d) !== 'tested' && (
               <p className="body-sm review-story__experience">
                 {experienceLabel(d)}
                 {experienceStatus(d) === 'mannequin'
@@ -268,7 +306,7 @@ export async function ReviewArticle({
           </div>
         </div>
       </article>
-      <ShannequinFitCheck value={d.fitCheck} sizeWorn={d.sizeWorn} />
+      {!layoutPreview && <ShannequinFitCheck value={d.fitCheck} sizeWorn={d.sizeWorn} />}
       {sections.length > 0 && (remainingSections.length > 0 || d.body?.length) && (
         <div className="container review-story__lower">
           {remainingSections.length > 0 && (
@@ -353,11 +391,29 @@ export async function ReviewArticle({
           </div>
         </section>
       )}
-      {structured && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }}
-        />
+      <JsonLd data={structured} />
+      <div className="container">
+        <GuideLinks guides={guidesForReview(d, posts)} />
+      </div>
+      {relatedLooks.length > 0 && (
+        <section className="review-story__related">
+          <div className="container">
+            <h2>Looks featuring this Find</h2>
+            <p>
+              Editorial outfit inspiration; a Look does not mean every piece has been personally
+              tested.
+            </p>
+            <ul>
+              {relatedLooks.map((look) => (
+                <li key={look._id}>
+                  <Link className="text-link" href={`/looks/${encodeURIComponent(look.slug)}`}>
+                    {look.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
       )}
     </main>
   );

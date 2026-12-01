@@ -41,3 +41,11 @@ Browser checks use Playwright and a running local server (`npm run test:browser`
 Core routes are `/`, `/reviews`, `/reviews/[slug]`, `/shop`, `/shop/closet`, `/looks/[slug]`, `/about`, and `/support`. Blog, Saved Items, privacy, disclosures, and thank-you routes remain available. `/shop/finds` redirects to `/shop`; `/my-wishlist` redirects to `/support`. Retired product detail URLs intentionally return 404 unless a current route matches.
 
 Publish owned images and editorial content in Studio. The public site uses published Sanity content with time-based cache revalidation; draft preview requires editor authorization. The old inventory import workflow is retired. The verified backup is for recovery and historical pricing retention, not routine importing.
+
+## SEO
+
+See the [SEO audit](docs/SEO-AUDIT.md) and [local SEO Phase 2 implementation](docs/SEO-PHASE-2.md). Public metadata combines draft/environment restrictions and optional document SEO controls. Vercel preview/development and local development are noindex; use `SEO_NOINDEX=true` before building other staging deployments. `SITE_URL` must be the production HTTPS origin. Site Settings provides optional defaults and a `%s` title template. Exceptional canonical URLs and noindex documents are excluded from the published-only sitemap, which revalidates every five minutes. These local changes do not publish CMS content or deploy the site.
+
+[SEO Phase 3](docs/SEO-PHASE-3.md) adds verified author context, experience-aware media labels and server-rendered links between related reviews, categories and Looks. Obvious placeholder copy is labelled as a layout preview and omitted from the homepage's real-review feed and new recommendations, without changing CMS publication/indexing settings.
+
+[SEO Phase 4](docs/SEO-PHASE-4.md) reuses Blog for Style & Fit Guides and adds optional category landing pages backed by original advice and genuine reviews. Empty/incomplete categories remain unavailable publicly; unconfirmed methodology guides remain excluded from public content and indexing. The [local methodology draft](docs/content-drafts/how-i-review.draft.json) has not been imported or published and requires owner factual review.

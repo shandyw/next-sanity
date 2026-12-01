@@ -11,15 +11,17 @@ import {
   lookOccasionLabel,
 } from '@/lib/looks';
 import { findCategoryIcon, findDisplayTitle } from '@/lib/look-presentation';
-import { pageMetadata } from '@/lib/seo';
+import { getPageMetadata } from '@/lib/metadata';
 import { findAsin } from '@/lib/finds';
 
-export const metadata = pageMetadata(
-  'Saved Items',
-  'Finds and Looks saved in this browser.',
-  '/wishlist',
-  true,
-);
+export async function generateMetadata() {
+  return getPageMetadata(
+    'Saved Items',
+    'Finds and Looks saved in this browser.',
+    '/wishlist',
+    true,
+  );
+}
 
 export default async function WishlistPage() {
   const [finds, looks, settings] = await Promise.all([

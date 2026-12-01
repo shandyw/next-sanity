@@ -5,6 +5,13 @@ export function safeExternal(value: string | undefined): string | undefined {
     if (u.protocol === 'https:' && !u.username && !u.password) return u.href;
   } catch {}
 }
+/** Site-relative links stay on this origin; reject protocol-relative URLs and controls. */
+export function safeInternalHref(value?: string): string | undefined {
+  if (!value || /[\\\u0000-\u0020]/.test(value)) return;
+  if (value.startsWith('#')) return value.length > 1 ? value : undefined;
+  if (!value.startsWith('/') || value.startsWith('//')) return;
+  return value;
+}
 export function safeVideoUrl(value: string | undefined): string | undefined {
   if (value?.startsWith('/') && !value.startsWith('//') && !/[\\\s]/.test(value)) {
     // Next.js serves public/videos/clip.mp4 at /videos/clip.mp4.

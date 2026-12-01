@@ -1,0 +1,250 @@
+{
+  "_type": "blogPost",
+  "title": "How I Review: Experience, Fit Notes & Disclosures",
+  "slug": {
+    "_type": "slug",
+    "current": "how-i-review"
+  },
+  "articleKind": "methodology",
+  "methodologyConfirmed": false,
+  "excerpt": "What personal try-ons, mannequin demonstrations and curated Finds mean on CurvyGirlReviews, and how to read the context behind each review.",
+  "body": [
+    {
+      "_type": "block",
+      "_key": "heading-0",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h-0",
+          "text": "A size 16–18 perspective",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "copy-0",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-0",
+          "text": "I’m Shandy, the size 16–18 woman behind CurvyGirlReviews. This is a place for realistic clothing context, honest fit notes and a closer look at clothes before you decide whether to buy.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "heading-1",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h-1",
+          "text": "Three kinds of experience",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "copy-1",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-1",
+          "text": "Personally tested identifies an item I have used or worn. The notes describe that experience and its limits; one try-on does not establish long-term durability.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "copy-2",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-2",
+          "text": "Mannequin-only identifies a demonstration on Shannequin, my full-body size-18 mannequin. She can show how a garment hangs, but cannot tell you about human comfort, movement or wash performance.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "copy-3",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-3",
+          "text": "Curated, not personally tested identifies an item selected or researched without a personal try-on. Seller details and styling ideas are not firsthand fit evidence.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "heading-4",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h-4",
+          "text": "Reading the sizing context",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "copy-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-4",
+          "text": "Use the size and experience context recorded with each review. A size label is not a promise that the garment will fit every body the same way. Keep mannequin observations separate from personal comfort or movement notes.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "heading-5",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h-5",
+          "text": "Gifts and shopping links",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "copy-5",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-5",
+          "text": "When acquisition information is recorded, a review can explain whether an item was purchased, gifted or provided for review. Gifts do not guarantee a review or a positive opinion.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "copy-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-6",
+          "text": "Commission-earning shopping links are identified with affiliate disclosures. The retailer handles checkout, shipping and returns. Follow a shopping link only if you choose to, and check the retailer’s current information before purchasing.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "heading-7",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h-7",
+          "text": "Styling images and actual fit",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "copy-7",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-7",
+          "text": "Shop the Looks offers editorial outfit inspiration. AI-generated styling concepts illustrate an idea; they do not establish how the exact linked product fits. The image source and the review’s experience context matter.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "heading-8",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h-8",
+          "text": "Questions about a review",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "copy-8",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-8",
+          "text": "Use Contact in the site navigation for questions about an item or disclosure. A review request or gift is a suggestion, not a guarantee that an item will be reviewed.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "disclosures-link",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "disclosures",
+          "href": "/disclosures"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "disclosures-text",
+          "text": "Read the full review and affiliate disclosures.",
+          "marks": [
+            "disclosures"
+          ]
+        }
+      ]
+    }
+  ],
+  "seo": {
+    "noindex": true
+  },
+  "relatedReviews": [],
+  "clothingCategories": []
+}

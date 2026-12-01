@@ -1,7 +1,8 @@
 import { createImageUrlBuilder } from '@sanity/image-url';
 import type { ContentPhoto } from './types';
 import type { Metadata } from 'next';
-import type { DocumentContent } from './types';
+import type { DocumentContent, Seo } from './types';
+import { editorialTitle, editorialDescription } from './editorial';
 export function siteUrl() {
   try {
     const url = process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined;
@@ -16,28 +17,79 @@ export function siteUrl() {
     return undefined;
   }
 }
+/** NODE_ENV alone cannot distinguish production from a Vercel preview build. */
+export function indexingAllowed() {
+  return (
+    process.env.NODE_ENV === 'production' &&
+    !!siteUrl() &&
+    process.env.SEO_NOINDEX !== 'true' &&
+    process.env.COMING_SOON_ENABLED !== 'true' &&
+    (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production')
+  );
+}
+export function validCanonicalOverride(value?: string): string | undefined {
+  if (!value) return;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) return;
+    return url.href;
+  } catch {
+    return;
+  }
+}
+export function canonicalUrl(path: string, override?: string): string {
+  const exceptional = validCanonicalOverride(override);
+  if (exceptional) return exceptional;
+  const root = siteUrl();
+  return root ? new URL(path, root).href : path;
+}
+export type SeoContext = { preview?: boolean; defaults?: Seo; seo?: Seo; image?: ContentPhoto };
 export function pageMetadata(
   title: string,
   description: string,
   path: string,
   noindex = false,
+  context: SeoContext = {},
 ): Metadata {
+  const { defaults, seo } = context;
+  const resolvedTitle = seo?.title?.trim() || title || defaults?.title || 'CurvyGirlReviews';
+  const resolvedDescription =
+    seo?.description?.trim() ||
+    description ||
+    defaults?.description ||
+    'Real Curves. Unfiltered Reviews.';
+  const canonical = canonicalUrl(path, seo?.canonicalUrl);
+  const selectedImage = seo?.socialImage || context.image || defaults?.socialImage;
+  const image = socialImageUrl(selectedImage) || '/img/curvy.png';
   return {
-    title,
-    description,
-    alternates: { canonical: path },
-    robots:
-      noindex || (process.env.NODE_ENV === 'production' && !siteUrl())
-        ? { index: false, follow: true }
-        : undefined,
-    openGraph: {
-      title,
-      description,
-      url: path,
-      type: 'website',
-      images: [{ url: '/img/curvy.png', alt: 'CurvyGirlReviews pink hanger logo' }],
+    title: resolvedTitle,
+    description: resolvedDescription,
+    alternates: { canonical },
+    // Explicit at every leaf: robots: undefined would clear the parent's rule.
+    robots: {
+      index: !(
+        noindex ||
+        seo?.noindex ||
+        defaults?.noindex ||
+        context.preview ||
+        !indexingAllowed()
+      ),
+      follow: !context.preview && process.env.COMING_SOON_ENABLED !== 'true',
     },
-    twitter: { card: 'summary_large_image', title, description, images: ['/img/curvy.png'] },
+    openGraph: {
+      title: resolvedTitle,
+      description: resolvedDescription,
+      url: canonical,
+      type: 'website',
+      siteName: 'CurvyGirlReviews',
+      images: [{ url: image, alt: selectedImage?.alt || 'CurvyGirlReviews pink hanger logo' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: resolvedTitle,
+      description: resolvedDescription,
+      images: [image],
+    },
   };
 }
 export function socialImageUrl(image: ContentPhoto | undefined) {
@@ -58,34 +110,18 @@ export function socialImageUrl(image: ContentPhoto | undefined) {
       .url();
   return image?.asset?.url;
 }
-export function documentMetadata(d: DocumentContent, path: string): Metadata {
-  const image = socialImageUrl(d.seo?.socialImage || d.featuredImage);
+export function documentMetadata(
+  d: DocumentContent,
+  path: string,
+  context: SeoContext = {},
+): Metadata {
+  const metadata = pageMetadata(editorialTitle(d), editorialDescription(d), path, !!d.demo, {
+    ...context,
+    seo: d.seo,
+    image: d.featuredImage,
+  });
   return {
-    ...pageMetadata(
-      d.seo?.title || d.title,
-      d.seo?.description || d.excerpt || d.description || d.title,
-      path,
-      !!d.demo,
-    ),
-    openGraph: {
-      title: d.seo?.title || d.title,
-      description: d.seo?.description || d.excerpt,
-      url: path,
-      type: 'article',
-      publishedTime: d.publishedAt,
-      ...(image
-        ? {
-            images: [
-              { url: image, alt: d.seo?.socialImage?.alt || d.featuredImage?.alt || d.title },
-            ],
-          }
-        : {}),
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: d.seo?.title || d.title,
-      description: d.seo?.description || d.excerpt,
-      ...(image ? { images: [image] } : {}),
-    },
+    ...metadata,
+    openGraph: { ...metadata.openGraph, type: 'article', publishedTime: d.publishedAt },
   };
 }

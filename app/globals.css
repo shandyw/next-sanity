@@ -1,5 +1,89 @@
 @import 'tailwindcss/theme' layer(theme);
 @import 'tailwindcss/utilities' layer(utilities);
+
+.coming-soon {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-xxl) var(--page-mobile);
+  text-align: center;
+}
+.coming-soon__content {
+  width: min(100%, 42rem);
+}
+.coming-soon__tagline {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  margin-block: var(--space-xxl) var(--space-lg);
+}
+.coming-soon h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  line-height: 1.1;
+  margin-block: 0 var(--space-xxl);
+}
+.coming-soon__form {
+  max-width: 22rem;
+  margin-inline: auto;
+  text-align: left;
+}
+.coming-soon__form label {
+  display: block;
+  font-size: 0.875rem;
+  margin-bottom: var(--space-sm);
+}
+.coming-soon__password {
+  display: flex;
+  border: 1px solid var(--color-border-control);
+  background: var(--color-surface);
+}
+.coming-soon__password input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: 1rem;
+  padding: var(--space-sm) var(--space-md);
+}
+.coming-soon__password button {
+  flex: 0 0 4.5rem;
+  min-height: var(--control-height);
+  background: transparent;
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: 0.875rem;
+  border: 0;
+  cursor: pointer;
+}
+.coming-soon :is(input, button):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.coming-soon__error {
+  height: 4.5rem;
+  margin: 0;
+  padding-top: var(--space-sm);
+  color: var(--color-error-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.coming-soon__form > .btn {
+  width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .coming-soon .btn,
+  .coming-soon .btn:not(.joined):hover {
+    transition: none;
+    transform: none;
+  }
+}
 @theme inline {
   --color-accent: var(--color-primary);
   --color-paper: var(--color-neutral);

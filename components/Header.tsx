@@ -2,12 +2,15 @@
 import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { SavedFindsLink } from './SavedFindsLink';
+import { Wordmark } from './Wordmark';
 export function Header({
   mobileSocials,
   saveableIds,
+  hasGuides = false,
 }: {
   mobileSocials?: React.ReactNode;
   saveableIds: string[];
+  hasGuides?: boolean;
 }) {
   const pathname = usePathname();
   const activeSection =
@@ -17,9 +20,11 @@ export function Header({
         ? 'shop'
         : pathname === '/reviews' || pathname.startsWith('/reviews/')
           ? 'reviews'
-          : pathname === '/about' || pathname.startsWith('/about/')
-            ? 'about'
-            : null;
+          : pathname === '/blog' || pathname.startsWith('/blog/')
+            ? 'guides'
+            : pathname === '/about' || pathname.startsWith('/about/')
+              ? 'about'
+              : null;
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -43,10 +48,7 @@ export function Header({
     <div ref={ref}>
       <header className="site-header" id="site-header">
         <div className="header-inner">
-          <a className="wordmark" href="/" aria-label="CurvyGirlReviews home">
-            {/* <img className="wordmark__icon" src="/img/curvy.png" alt="CurvyGirlReviews Logo" /> */}
-            CurvyGirl Reviews
-          </a>
+          <Wordmark href="/" />
 
           <button
             className="menu-toggle"
@@ -91,6 +93,13 @@ export function Header({
                   About
                 </a>
               </li>
+              {hasGuides && (
+                <li>
+                  <a href="/blog" aria-current={activeSection === 'guides' ? 'page' : undefined}>
+                    Style Guides
+                  </a>
+                </li>
+              )}
             </ul>
 
             <div className="nav-actions">

@@ -1,4 +1,11 @@
 import type { PortableTextBlock } from '@portabletext/types';
+export interface Seo {
+  title?: string;
+  description?: string;
+  socialImage?: ContentPhoto;
+  noindex?: boolean;
+  canonicalUrl?: string;
+}
 export interface ContentPhoto {
   asset?: { _ref?: string; url?: string };
   alt: string;
@@ -16,9 +23,21 @@ export interface Named {
   homepageBlurb?: string;
   homepageImage?: ContentPhoto;
 }
+export interface ClothingCategory extends Named {
+  slug: string;
+  landingPage?: {
+    enabled?: boolean;
+    intro?: string;
+    guidance?: PortableTextBlock[];
+    seo?: Seo;
+  };
+}
 export interface DocumentContent {
   _id: string;
   _type: 'review' | 'blogPost';
+  articleKind?: 'story' | 'fitGuide' | 'styleGuide' | 'methodology';
+  methodologyConfirmed?: boolean;
+  clothingCategories?: Named[];
   title: string;
   slug: string;
   titleHighlight?: string;
@@ -72,7 +91,7 @@ export interface DocumentContent {
   relatedReviews?: { title: string; slug: string }[];
   favorite?: boolean;
   demo?: boolean;
-  seo?: { title?: string; description?: string; socialImage?: ContentPhoto };
+  seo?: Seo;
 }
 export interface PageContent {
   heroLine1?: string;
@@ -121,6 +140,7 @@ export interface Settings {
   reviewWishlistUrl?: string;
   contactEmail?: string;
   contactDetails?: string;
-  defaultSeo?: { title?: string; description?: string; socialImage?: ContentPhoto };
+  defaultSeo?: Seo;
+  titleTemplate?: string;
 }
 export type SearchParams = Record<string, string | string[] | undefined>;

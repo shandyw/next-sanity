@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next-coming-soon-enabled/types/**/*.ts",
+    ".next-coming-soon-enabled/dev/types/**/*.ts",
+    ".next-coming-soon-disabled/types/**/*.ts",
+    ".next-coming-soon-disabled/dev/types/**/*.ts",
+    ".next-coming-soon-regression/types/**/*.ts",
+    ".next-coming-soon-regression/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules", "legacy"]
+}

@@ -1,4 +1,7 @@
-import { siteUrl } from '@/lib/seo';
+import { getPageMetadata } from '@/lib/metadata';
+import { indexingAllowed, siteUrl } from '@/lib/seo';
+import { siteStructuredData } from '@/lib/structured-data';
+import { JsonLd } from '@/components/JsonLd';
 import { AmazonClickTracking } from '@/components/AmazonClickTracking';
 import { draftMode } from 'next/headers';
 import { VisualEditing } from 'next-sanity/visual-editing';
@@ -9,28 +12,44 @@ import { SocialLinks } from '@/components/SocialLinks';
 import { Dialogs } from '@/components/Dialogs';
 import { LeadModal } from '@/components/LeadModal';
 import { ContentImage } from '@/components/ContentImage';
-import { getSettings, demoEnabled } from '@/lib/content';
+import { getSettings, demoEnabled, getPublicGuides } from '@/lib/content';
 import { getPublishedSaveableIds } from '@/lib/looks';
+import { connection } from 'next/server';
+import { comingSoonEnabled } from '@/lib/coming-soon';
 export async function generateMetadata() {
-  const preview = (await draftMode()).isEnabled;
   const settings = await getSettings();
+  const defaults = await getPageMetadata('', '', '/');
   return {
-    description: settings.defaultSeo?.description,
-    robots:
-      preview || (process.env.NODE_ENV === 'production' && !siteUrl())
-        ? { index: false, follow: false }
-        : undefined,
+    title: {
+      default: settings.defaultSeo?.title || 'CurvyGirlReviews',
+      template:
+        settings.titleTemplate?.split('%s').length === 2
+          ? settings.titleTemplate
+          : '%s | CurvyGirlReviews',
+    },
+    description: defaults.description,
+    robots: defaults.robots,
+    openGraph: defaults.openGraph,
+    twitter: defaults.twitter,
   };
 }
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [settings, saveableIds] = await Promise.all([getSettings(), getPublishedSaveableIds()]);
+  if (comingSoonEnabled()) await connection();
+  const [settings, saveableIds, guides] = await Promise.all([
+    getSettings(),
+    getPublishedSaveableIds(),
+    getPublicGuides(),
+  ]);
   const preview = (await draftMode()).isEnabled;
+  const root = siteUrl();
   return (
     <>
+      {root && indexingAllowed() && !preview && <JsonLd data={siteStructuredData(root)} />}
       <a className="skip-link" href="#main">
         Skip to content
       </a>
       <Header
+        hasGuides={guides.length > 0}
         saveableIds={saveableIds}
         mobileSocials={<SocialLinks settings={settings} className="social-links--mobile-nav" />}
       />
@@ -49,7 +68,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <AmazonClickTracking
         enabled={settings.amazonAssociates?.clickEventsEnabled === true && !preview}
       />
-      <Footer demo={demoEnabled} settings={settings} />
+      <Footer demo={demoEnabled} settings={settings} hasGuides={guides.length > 0} />
       <Dialogs settings={settings} />
       {settings.leadModal?.enabled && settings.leadModal.image && !preview && (
         <LeadModal

@@ -36,6 +36,9 @@ export const metadata: Metadata = {
   title: { default: 'CurvyGirlReviews', template: '%s | CurvyGirlReviews' },
   description: 'Real Curves. Unfiltered Reviews.',
   icons: { icon: '/img/ico.png' },
+  ...(process.env.COMING_SOON_ENABLED === 'true'
+    ? { robots: { index: false, follow: false } }
+    : {}),
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

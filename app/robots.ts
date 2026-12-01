@@ -1,9 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { siteUrl } from '@/lib/seo';
+import { siteUrl, indexingAllowed } from '@/lib/seo';
 export default function robots(): MetadataRoute.Robots {
   const root = siteUrl();
   return {
-    rules: { userAgent: '*', allow: '/', disallow: ['/studio', '/api/'] },
-    ...(root ? { sitemap: new URL('/sitemap.xml', root).href } : {}),
+    // Studio's noindex header/meta must be crawlable; authentication protects edits.
+    rules: { userAgent: '*', allow: '/', disallow: ['/api/'] },
+    // Noindex pages must remain crawlable so robots directives can be read.
+    ...(root && indexingAllowed() ? { sitemap: new URL('/sitemap.xml', root).href } : {}),
   };
 }

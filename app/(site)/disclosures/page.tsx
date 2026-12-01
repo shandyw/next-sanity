@@ -2,12 +2,14 @@ import { EditorialHero } from '@/components/EditorialHero';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { getSettings } from '@/lib/content';
 import { associatesActive } from '@/lib/amazon';
-import { pageMetadata } from '@/lib/seo';
-export const metadata = pageMetadata(
-  'Disclosures & editorial approach',
-  'How CurvyGirlReviews distinguishes personal tests, mannequin demonstrations, curated finds and affiliate links.',
-  '/disclosures',
-);
+import { getPageMetadata } from '@/lib/metadata';
+export async function generateMetadata() {
+  return getPageMetadata(
+    'Disclosures & editorial approach',
+    'How CurvyGirlReviews distinguishes personal tests, mannequin demonstrations, curated finds and affiliate links.',
+    '/disclosures',
+  );
+}
 export default async function Disclosures() {
   const settings = await getSettings();
   const active = associatesActive(settings);

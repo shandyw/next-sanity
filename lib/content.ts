@@ -3,7 +3,8 @@ import 'server-only';
 import { cache } from 'react';
 import { draftMode } from 'next/headers';
 import { configured, fetchContent } from './sanity';
-import type { DocumentContent, PageContent, Settings } from './types';
+import type { ClothingCategory, DocumentContent, PageContent, Settings } from './types';
+import { isGuide, guideReady, publicGuide, categoryIndexable } from './content-architecture';
 import demo from './demo.json';
 import { exampleReview, exampleReviewSlug, localDemoReviews } from './demo-review';
 export const demoEnabled =
@@ -17,7 +18,9 @@ export const getDocuments = cache(
         `*[_type==$type && defined(slug.current) && ($preview || (defined(publishedAt) && publishedAt <= now()))] | order(publishedAt desc, _id asc) ${type === 'blogPost' ? blogPublicProjection : projection}`,
         { type, preview },
       );
-      return type === 'review' ? localDemoReviews(documents) : documents;
+      return type === 'review'
+        ? localDemoReviews(documents)
+        : documents.filter((d) => preview || !isGuide(d) || guideReady(d));
     }
     if (!demoEnabled || type !== 'review') return [];
     return [...demo]
@@ -72,9 +75,49 @@ export const getSettings = cache(async (): Promise<Settings> =>
 export async function publishedSitemapDocuments(): Promise<DocumentContent[]> {
   return configured
     ? fetchContent<DocumentContent[]>(
-        `*[_type in ["review","blogPost"] && defined(slug.current) && defined(publishedAt) && publishedAt <= now()] | order(publishedAt desc) ${publicProjection}`,
+        `*[_type in ["review","blogPost"] && defined(slug.current) && defined(publishedAt) && publishedAt <= now()] | order(publishedAt desc) ${blogPublicProjection}`,
         {},
         false,
       )
     : [];
+}
+
+const categoryFields = `{_id,title,"slug":slug.current,homepageBlurb,homepageImage,landingPage{enabled,intro,guidance,seo}}`;
+export const getClothingCategories = cache(async (): Promise<ClothingCategory[]> =>
+  configured
+    ? fetchContent<ClothingCategory[]>(
+        `*[_type=="clothingCategory" && defined(slug.current)] | order(title asc) ${categoryFields}`,
+      )
+    : [],
+);
+export const getPublishedClothingCategories = cache(async (): Promise<ClothingCategory[]> =>
+  configured
+    ? fetchContent<ClothingCategory[]>(
+        `*[_type=="clothingCategory" && defined(slug.current)] | order(title asc) ${categoryFields}`,
+        {},
+        false,
+      )
+    : [],
+);
+
+export const getPublicGuides = cache(async () =>
+  (await getDocuments('blogPost')).filter(publicGuide),
+);
+export const getCategoryLinks = cache(async () => {
+  const [categories, reviews] = await Promise.all([
+    getClothingCategories(),
+    getDocuments('review'),
+  ]);
+  return categories.filter((category) => categoryIndexable(category, reviews));
+});
+
+/** Metadata routes must never inherit an editor's draft perspective. */
+export async function getPublishedSettings(): Promise<Settings> {
+  return configured
+    ? (await fetchContent<Settings | null>(
+        '*[_type=="siteSettings" && _id=="siteSettings"][0]',
+        {},
+        false,
+      )) || {}
+    : {};
 }

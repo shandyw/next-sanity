@@ -7,7 +7,8 @@ import {
   validAmazonAffiliateUrl,
   type Experience,
 } from '@/lib/amazon';
-import { safeExternal } from '@/lib/urls';
+import { safeExternal, safeInternalHref } from '@/lib/urls';
+import Link from 'next/link';
 export function EditorialLink({
   href,
   affiliate = false,
@@ -29,6 +30,8 @@ export function EditorialLink({
   children: ReactNode;
   experience?: Experience;
 }) {
+  const internal = safeInternalHref(href);
+  if (internal) return <Link href={internal}>{children}</Link>;
   const amazon = isAmazonUrl(href);
   const plain = amazon ? ordinaryAmazonUrl(href) : undefined;
   const active = amazon && affiliate && associatesActive(settings);

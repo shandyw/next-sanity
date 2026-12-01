@@ -73,6 +73,9 @@ test('a published Look can be opened, saved, and revisited', async ({ page }) =>
       /View .+ on Amazon \(opens in a new tab\)/,
     );
   }
+  // App Router can stream metadata after the visible page becomes interactive.
+  // Assert the title is present before measuring the settled document with axe.
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
     .analyze();

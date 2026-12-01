@@ -56,9 +56,9 @@ for (const width of [1440, 390]) {
     const styles = await page
       .locator('link[rel="stylesheet"]')
       .evaluateAll((links) => links.map((link) => (link as HTMLLinkElement).href));
-    const inlineStyles = await page.locator('style').evaluateAll((nodes) =>
-      nodes.map((node) => node.textContent ?? ''),
-    );
+    const inlineStyles = await page
+      .locator('style')
+      .evaluateAll((nodes) => nodes.map((node) => node.textContent ?? ''));
     await page.route('**/__latest-fixture', (route) =>
       route.fulfill({
         contentType: 'text/html',
@@ -85,7 +85,7 @@ for (const width of [1440, 390]) {
     const excerptBounds = await section.locator('.review-card__blurb').nth(2).boundingBox();
     expect(excerptBounds!.y).toBeGreaterThan(titleBounds!.y + titleBounds!.height);
     await expect(section.locator('.review-card__meta')).toHaveCount(1);
-    await expect(section.locator('.review-card__meta')).toHaveText('Tried in size 18');
+    await expect(section.locator('.review-card__meta')).toHaveText('Size noted: 18');
     await expect(section.locator('.review-card__category')).toHaveCount(0);
     const brand = section.locator('.review-card__eyebrow');
     await expect(brand).toHaveCount(1);

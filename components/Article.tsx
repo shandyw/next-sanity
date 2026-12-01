@@ -1,16 +1,27 @@
-import { EditorialLink } from './EditorialLink';
+import { articleStructuredData, breadcrumbStructuredData } from '@/lib/structured-data';
+import { JsonLd } from './JsonLd';
+import { editorialTitle, editorialAuthor } from '@/lib/editorial';
 import { AffiliateDisclosure } from './AffiliateDisclosure';
 import { associatesActive, experienceStatus } from '@/lib/amazon';
 import { ReviewArticle } from './ReviewArticle';
-import { stegaClean } from 'next-sanity';
-import { PortableText } from '@portabletext/react';
-import type { DocumentContent, ContentPhoto } from '@/lib/types';
+import type { DocumentContent } from '@/lib/types';
 import { ContentImage } from './ContentImage';
 import { PhotoGallery } from './PhotoGallery';
 import { EditorialHero } from './EditorialHero';
 import { Video } from './Video';
 import { CardGrid } from './CardGrid';
-import { getDocuments, getSettings } from '@/lib/content';
+import { getDocuments, getSettings, getCategoryLinks, getPublicGuides } from '@/lib/content';
+import { RichTextContent } from './RichTextContent';
+import { GuideLinks } from './GuideLinks';
+import {
+  isGuide,
+  guideReady,
+  guideLabel,
+  reviewsForGuide,
+  categoryPath,
+  sharedCategory,
+} from '@/lib/content-architecture';
+import Link from 'next/link';
 import { siteUrl } from '@/lib/seo';
 export async function Article({
   document: d,
@@ -22,40 +33,48 @@ export async function Article({
   base: string;
 }) {
   if (d._type === 'review') return <ReviewArticle document={d} returnTo={returnTo} />;
-  const relatedSlugs = new Set(d.relatedReviews?.map((review) => review.slug) || []);
-  const related = relatedSlugs.size
-    ? (await getDocuments('review')).filter(
-        (review) => relatedSlugs.has(review.slug) && review._id !== d._id,
-      )
-    : [];
-  const settings = await getSettings();
+  const title = editorialTitle(d);
+  const author = editorialAuthor(d);
+  const [settings, reviews, categories, guides] = await Promise.all([
+    getSettings(),
+    getDocuments('review'),
+    d.clothingCategories?.length ? getCategoryLinks() : Promise.resolve([]),
+    getPublicGuides(),
+  ]);
+  const related = reviewsForGuide(d, reviews);
+  const categoryLinks = categories.filter((c) => sharedCategory(d.clothingCategories, [c]));
+  const relatedGuides = guides
+    .filter(
+      (guide) =>
+        guide.slug !== d.slug && sharedCategory(guide.clothingCategories, d.clothingCategories),
+    )
+    .slice(0, 3);
+  const photos = (d.photos?.length ? d.photos : [d.featuredImage]).filter(
+    (photo) => !!photo?.asset?._ref || !!photo?.demoSrc,
+  );
   const root = siteUrl();
-  const structured =
-    root && !d.demo
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'BlogPosting',
-          headline: d.title,
-          description: d.excerpt,
-          datePublished: d.publishedAt,
-          ...(d.author ? { author: { '@type': 'Person', name: d.author.name } } : {}),
-          mainEntityOfPage: new URL(`${base}/${d.slug}`, root).href,
-        }
-      : undefined;
+  const structured = root ? articleStructuredData(d, base, root) : undefined;
   return (
     <main id="main" className="container">
       <nav className="review-detail__breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a> / <a href={returnTo}>{base === '/blog' ? 'Blog' : 'Reviews'}</a> /{' '}
-        <span aria-current="page">{d.title}</span>
+        <a href="/">Home</a> /{' '}
+        <a href={returnTo}>{base === '/blog' ? 'Style & Fit Guides' : 'Reviews'}</a> /{' '}
+        <span aria-current="page">{title}</span>
       </nav>
-      <EditorialHero title={d.title} intro={d.excerpt || ''} />
-      {d.author && (
+      <EditorialHero
+        title={title}
+        intro={d.excerpt || ''}
+        eyebrow={guideLabel(d)}
+        layout={isGuide(d) ? 'text' : 'portrait'}
+      />
+      {(author || d.publishedAt) && (
         <p>
-          By {d.author.name}
+          {author && (
+            <>By {author.url ? <Link href={author.url}>{author.name}</Link> : author.name}</>
+          )}
           {d.publishedAt && (
             <>
-              {' '}
-              ·{' '}
+              {author && ' · '}
               <time dateTime={d.publishedAt}>
                 {new Date(d.publishedAt).toLocaleDateString('en-US', {
                   timeZone: 'UTC',
@@ -69,73 +88,43 @@ export async function Article({
         </p>
       )}
       <AffiliateDisclosure active={associatesActive(settings)} />
-      <div className="review-detail__top">
-        <div className="review-detail__content">
-          <h2 className="headline-md review-detail__review-title">The review</h2>
-          {d.sizeWorn && <p>Size worn: {d.sizeWorn}</p>}
-          {d.priceWhenReviewed !== undefined && d.reviewCurrency && (
-            <p>
-              Price when reviewed:{' '}
-              {new Intl.NumberFormat('en', {
-                style: 'currency',
-                currency: stegaClean(d.reviewCurrency),
-              }).format(d.priceWhenReviewed)}
-            </p>
-          )}
-          {d.demo && (
-            <p className="demo-notice">
-              Illustrative design sample — fictional review copy and placeholder photographs, not a
-              real product test.
-            </p>
-          )}
-        </div>
+      {isGuide(d) && !guideReady(d) && (
+        <p className="preview-notice">
+          Editorial draft: complete the original copy and confirm any methodology claims before
+          publishing.
+        </p>
+      )}
+      {photos.length > 0 && (
         <PhotoGallery
-          photos={(d.photos?.length ? d.photos : [d.featuredImage]).map((photo, i) => (
+          photos={photos.map((photo, i) => (
             <ContentImage
               key={i}
               image={photo}
-              className="review-detail__main-image"
-              width={600}
-              height={650}
+              width={760}
+              height={570}
+              sizes="(max-width: 767px) 90vw, 65vw"
               priority={i === 0}
             />
           ))}
-          thumbnails={(d.photos?.length ? d.photos : [d.featuredImage]).map((photo, i) => (
+          thumbnails={photos.map((photo, i) => (
             <ContentImage key={i} image={photo} width={80} height={80} />
           ))}
         />
-      </div>
+      )}
       <article className="article-body">
-        {d.body && (
-          <PortableText
-            value={d.body}
-            components={{
-              types: {
-                image: ({ value }: { value: ContentPhoto }) => (
-                  <ContentImage image={value} width={760} height={570} />
-                ),
-              },
-              marks: {
-                link: ({ value, children }) => (
-                  <EditorialLink
-                    href={value?.href}
-                    affiliate={value?.affiliate === true}
-                    affiliateHref={value?.affiliateUrl}
-                    shortVerified={value?.shortLinkVerified === true}
-                    settings={settings}
-                    sourceId={d._id}
-                    placement="guide"
-                    experience={experienceStatus(d)}
-                  >
-                    {children}
-                  </EditorialLink>
-                ),
-              },
-            }}
-          />
-        )}
+        <RichTextContent
+          value={d.body}
+          settings={settings}
+          sourceId={d._id}
+          experience={experienceStatus(d)}
+        />
         {d.videoUrl && (
-          <Video url={d.videoUrl} transcript={d.transcript} captions={d.videoCaptionsUrl} />
+          <Video
+            url={d.videoUrl}
+            title={`Video: ${title}`}
+            transcript={d.transcript}
+            captions={d.videoCaptionsUrl}
+          />
         )}
       </article>
       {related.length ? (
@@ -144,12 +133,36 @@ export async function Article({
           <CardGrid items={related} homepage />
         </section>
       ) : null}
-      {structured && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }}
-        />
+      {categoryLinks.length > 0 && (
+        <section className="article-body">
+          <h2>Explore these clothing categories</h2>
+          <ul>
+            {categoryLinks.map((category) => (
+              <li key={category._id}>
+                <Link className="text-link" href={categoryPath(category)}>
+                  {category.title} reviews and advice
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
+      <GuideLinks guides={relatedGuides} />
+      <JsonLd data={structured} />
+      <JsonLd
+        data={
+          root
+            ? breadcrumbStructuredData(
+                [
+                  { label: 'Home', href: '/' },
+                  { label: 'Style & Fit Guides', href: '/blog' },
+                  { label: title, href: `/blog/${encodeURIComponent(d.slug)}` },
+                ],
+                root,
+              )
+            : undefined
+        }
+      />
     </main>
   );
 }

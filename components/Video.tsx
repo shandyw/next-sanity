@@ -3,10 +3,12 @@ export function Video({
   url,
   transcript,
   captions,
+  title = 'Fashion review video',
 }: {
   url: string;
   transcript?: string;
   captions?: string;
+  title?: string;
 }) {
   const safe = safeVideoUrl(url);
   if (!safe) return null;
@@ -15,15 +17,16 @@ export function Video({
     <div className="video-player">
       {youtube ? (
         <iframe
-          title="Fashion review video"
+          title={title}
           src={youtube}
           allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
+          loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"
         />
       ) : (
-        <video controls playsInline preload="metadata" src={safe} aria-label="Fashion review video">
-          {captions?.startsWith('/') && (
+        <video controls playsInline preload="metadata" src={safe} aria-label={title}>
+          {captions && /^\/(?!\/)[\w/.-]+\.vtt$/.test(captions) && (
             <track kind="captions" src={captions} srcLang="en" label="English" default />
           )}
         </video>

@@ -33,6 +33,7 @@ export function sanityClient() {
           'tag',
           'sizeWorn',
           'format',
+          'articleKind',
           'platform',
           'contactEmail',
           'seo',

@@ -1,0 +1,1051 @@
+{
+  "auditDate": "2026-11-30",
+  "baselineCommit": "7c27550",
+  "method": "Unauthenticated read-only HTTP GET; redirects followed. HTML parsed without executing client JS. No form submissions or affiliate navigation.",
+  "routeCount": 26,
+  "sitemapUrls": [
+    "https://curvygirlreviews.com/",
+    "https://curvygirlreviews.com/about",
+    "https://curvygirlreviews.com/reviews",
+    "https://curvygirlreviews.com/blog",
+    "https://curvygirlreviews.com/shop",
+    "https://curvygirlreviews.com/shop/closet",
+    "https://curvygirlreviews.com/support",
+    "https://curvygirlreviews.com/my-faves",
+    "https://curvygirlreviews.com/privacy",
+    "https://curvygirlreviews.com/disclosures",
+    "https://curvygirlreviews.com/reviews/test-review",
+    "https://curvygirlreviews.com/looks/summer-fun"
+  ],
+  "robotsText": "User-Agent: *\nAllow: /\nDisallow: /studio\nDisallow: /api/\n\nSitemap: https://curvygirlreviews.com/sitemap.xml\n",
+  "redirectHeadSamples": [
+    {
+      "path": "http://curvygirlreviews.com",
+      "status": 308,
+      "location": "https://curvygirlreviews.com/"
+    },
+    {
+      "path": "https://www.curvygirlreviews.com",
+      "status": 308,
+      "location": "https://curvygirlreviews.com/"
+    },
+    {
+      "path": "/reviews/",
+      "status": 308,
+      "location": "/reviews"
+    },
+    {
+      "path": "/reviews/index.html",
+      "status": 308,
+      "location": "/reviews"
+    },
+    {
+      "path": "/shop/finds",
+      "status": 307,
+      "location": "/shop"
+    },
+    {
+      "path": "/my-wishlist",
+      "status": 307,
+      "location": "/support"
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/",
+      "title": [
+        "Real Curves. Unfiltered Reviews. | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Big opinions,questionable sizing."
+      ],
+      "description": "Honest plus-size fashion reviews, clothing finds, and review requests.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 417127,
+      "imageCount": 17,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about#shannequin",
+        "/about/",
+        "/disclosures",
+        "/looks/outdoor-concert",
+        "/looks/summer-brunch",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/reviews/another-test-summer-dress",
+        "/reviews/test-review",
+        "/reviews?category=dresses",
+        "/reviews?category=tops",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/about",
+      "title": [
+        "About CurvyGirlReviews | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Curvy Girl Reviews"
+      ],
+      "description": "Meet Shandy, the woman behind the honest size 16–18 fashion reviews.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/about"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 373083,
+      "imageCount": 5,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/blog",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/blog",
+      "title": [
+        "The Blog | CurvyGirlReviews"
+      ],
+      "h1": [
+        "The Blog"
+      ],
+      "description": "Browse CurvyGirlReviews.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/blog"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 351925,
+      "imageCount": 4,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/blog",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/disclosures",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/disclosures",
+      "title": [
+        "Disclosures & editorial approach | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Disclosures & editorial approach"
+      ],
+      "description": "How CurvyGirlReviews distinguishes personal tests, mannequin demonstrations, curated finds and affiliate links.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/disclosures"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 355183,
+      "imageCount": 4,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/looks/outdoor-concert",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/looks/outdoor-concert",
+      "title": [
+        "Outdoor Concert | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Outdoor Concert"
+      ],
+      "description": "A flirty crop top, distressed denim, and a flowy bright button up—because the festival lineup isn't the only thing worth staring at.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/looks/outdoor-concert"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 370880,
+      "imageCount": 3,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 9,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/looks/summer-brunch",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/looks/summer-brunch",
+      "title": [
+        "Summer Brunch | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Summer Brunch"
+      ],
+      "description": "Cargo shorts, a crisp white tank, and wedges—because brunch is casual, but showing up cute is non-negotiable.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/looks/summer-brunch"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 361928,
+      "imageCount": 3,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 5,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/looks/summer-fun",
+      "status": 404,
+      "finalUrl": "https://curvygirlreviews.com/looks/summer-fun",
+      "title": [
+        "CurvyGirlReviews"
+      ],
+      "h1": [],
+      "description": null,
+      "robots": "noindex",
+      "xRobotsTag": null,
+      "canonical": [],
+      "structuredData": [],
+      "htmlBytesUncompressed": 223768,
+      "imageCount": 0,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/my-faves",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/my-faves",
+      "title": [
+        "My Faves | CurvyGirlReviews"
+      ],
+      "h1": [
+        "My Faves"
+      ],
+      "description": "Browse CurvyGirlReviews.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/my-faves"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 370755,
+      "imageCount": 8,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/reviews/test-review?from=%2Fmy-faves",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/my-wishlist",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/support",
+      "title": [
+        "Support the Reviews | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Support the Reviews"
+      ],
+      "description": "Help supply future CurvyGirlReviews try-ons through my review gift list.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/support"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 354276,
+      "imageCount": 3,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 1,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/privacy",
+      "title": [
+        "Privacy | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Privacy"
+      ],
+      "description": "How CurvyGirlReviews handles form submissions, browser storage and outgoing retailer links.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/privacy"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 357166,
+      "imageCount": 4,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/reviews",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/reviews",
+      "title": [
+        "Fashion Reviews | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Fashion Reviews"
+      ],
+      "description": "Browse CurvyGirlReviews.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/reviews"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 382607,
+      "imageCount": 10,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/reviews/another-test-summer-dress?from=%2Freviews",
+        "/reviews/test-review?from=%2Freviews",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/reviews/",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/reviews",
+      "title": [
+        "Fashion Reviews | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Fashion Reviews"
+      ],
+      "description": "Browse CurvyGirlReviews.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/reviews"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 382607,
+      "imageCount": 10,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/reviews/another-test-summer-dress?from=%2Freviews",
+        "/reviews/test-review?from=%2Freviews",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/reviews/another-test-summer-dress",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/reviews/another-test-summer-dress",
+      "title": [
+        "Another Test- Summer Dress | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Another Test- Summer Dress"
+      ],
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tincidunt non mauris eu gravida. ",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/reviews/another-test-summer-dress"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "Another Test- Summer Dress",
+          "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tincidunt non mauris eu gravida. ",
+          "datePublished": "2026-11-13T21:20:00.000Z",
+          "mainEntityOfPage": "https://curvygirlreviews.com/reviews/another-test-summer-dress"
+        }
+      ],
+      "htmlBytesUncompressed": 381508,
+      "imageCount": 9,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about#shannequin",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/reviews/index.html",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/reviews",
+      "title": [
+        "Fashion Reviews | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Fashion Reviews"
+      ],
+      "description": "Browse CurvyGirlReviews.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/reviews"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 382607,
+      "imageCount": 10,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/reviews/another-test-summer-dress?from=%2Freviews",
+        "/reviews/test-review?from=%2Freviews",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/reviews/seo-audit-nonexistent-20261130",
+      "status": 404,
+      "finalUrl": "https://curvygirlreviews.com/reviews/seo-audit-nonexistent-20261130",
+      "title": [
+        "CurvyGirlReviews"
+      ],
+      "h1": [],
+      "description": null,
+      "robots": "noindex",
+      "xRobotsTag": null,
+      "canonical": [],
+      "structuredData": [],
+      "htmlBytesUncompressed": 223858,
+      "imageCount": 0,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/reviews/test-review",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/reviews/test-review",
+      "title": [
+        "Test Review- Tan Sweater | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Test Review- Tan Sweater"
+      ],
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tincidunt non mauris eu gravida. Sed tempor fringilla massa, sed consectetur ex molestie nec. Nullam accumsan ornare est, ac venenatis orci vulputate sed. Curabitur lectus.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/reviews/test-review"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "Test Review- Tan Sweater",
+          "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tincidunt non mauris eu gravida. Sed tempor fringilla massa, sed consectetur ex molestie nec. Nullam accumsan ornare est, ac venenatis orci vulputate sed. Curabitur lectus.",
+          "datePublished": "2026-11-04T20:35:00.000Z",
+          "mainEntityOfPage": "https://curvygirlreviews.com/reviews/test-review"
+        }
+      ],
+      "htmlBytesUncompressed": 390889,
+      "imageCount": 11,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about#shannequin",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 1,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/reviews?page=2",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/reviews?page=2",
+      "title": [
+        "Fashion Reviews | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Fashion Reviews"
+      ],
+      "description": "Browse CurvyGirlReviews.",
+      "robots": "noindex, follow",
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/reviews"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 382771,
+      "imageCount": 10,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/reviews/another-test-summer-dress?from=%2Freviews",
+        "/reviews/test-review?from=%2Freviews",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/reviews?q=dress",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/reviews?q=dress",
+      "title": [
+        "Fashion Reviews | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Fashion Reviews"
+      ],
+      "description": "Browse CurvyGirlReviews.",
+      "robots": "noindex, follow",
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/reviews"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 364808,
+      "imageCount": 6,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/reviews/another-test-summer-dress?from=%2Freviews%3Fq%3Ddress",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/shop",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/shop",
+      "title": [
+        "Shop the Looks | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Shop the Looks"
+      ],
+      "description": "Browse editorial outfits and discover shoppable Amazon Finds.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/shop"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 357734,
+      "imageCount": 4,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/looks/outdoor-concert",
+        "/looks/summer-brunch",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/shop?occasion=dateNight",
+        "/shop?occasion=everyday",
+        "/shop?occasion=specialOccasion",
+        "/shop?occasion=vacation",
+        "/shop?occasion=weekendCasual",
+        "/shop?occasion=workwear",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/shop/closet",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/shop/closet",
+      "title": [
+        "Shop My Closet | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Shop My Closet"
+      ],
+      "description": "Shop clothing, shoes, and accessories from my personal closet on Vinted.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/shop/closet"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 346362,
+      "imageCount": 3,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/shop/finds",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/shop",
+      "title": [
+        "Shop the Looks | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Shop the Looks"
+      ],
+      "description": "Browse editorial outfits and discover shoppable Amazon Finds.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/shop"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 357734,
+      "imageCount": 4,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/looks/outdoor-concert",
+        "/looks/summer-brunch",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/shop?occasion=dateNight",
+        "/shop?occasion=everyday",
+        "/shop?occasion=specialOccasion",
+        "/shop?occasion=vacation",
+        "/shop?occasion=weekendCasual",
+        "/shop?occasion=workwear",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/shop?occasion=vacation",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/shop?occasion=vacation",
+      "title": [
+        "Shop the Looks | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Shop the Looks"
+      ],
+      "description": "Browse editorial outfits and discover shoppable Amazon Finds.",
+      "robots": "noindex, follow",
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/shop"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 346261,
+      "imageCount": 2,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/shop?occasion=dateNight",
+        "/shop?occasion=everyday",
+        "/shop?occasion=specialOccasion",
+        "/shop?occasion=vacation",
+        "/shop?occasion=weekendCasual",
+        "/shop?occasion=workwear",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/studio",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/studio",
+      "title": [
+        "Content Studio | CurvyGirlReviews"
+      ],
+      "h1": [
+        "JavaScript disabled"
+      ],
+      "description": "Real Curves. Unfiltered Reviews.",
+      "robots": "noindex, nofollow",
+      "xRobotsTag": "noindex, nofollow",
+      "canonical": [],
+      "structuredData": [],
+      "htmlBytesUncompressed": 702060,
+      "imageCount": 0,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/support",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/support",
+      "title": [
+        "Support the Reviews | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Support the Reviews"
+      ],
+      "description": "Help supply future CurvyGirlReviews try-ons through my review gift list.",
+      "robots": null,
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/support"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 354276,
+      "imageCount": 3,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 1,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/thank-you",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/thank-you",
+      "title": [
+        "Thank You! | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Thank You!"
+      ],
+      "description": "Newsletter signup confirmation.",
+      "robots": "noindex, follow",
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/thank-you"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 349480,
+      "imageCount": 4,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    },
+    {
+      "path": "/wishlist",
+      "status": 200,
+      "finalUrl": "https://curvygirlreviews.com/wishlist",
+      "title": [
+        "Saved Items | CurvyGirlReviews"
+      ],
+      "h1": [
+        "Saved Items"
+      ],
+      "description": "Reviews and Looks saved in this browser.",
+      "robots": "noindex, follow",
+      "xRobotsTag": null,
+      "canonical": [
+        "https://curvygirlreviews.com/wishlist"
+      ],
+      "structuredData": [],
+      "htmlBytesUncompressed": 350428,
+      "imageCount": 4,
+      "imagesWithoutAltAttribute": 0,
+      "internalLinks": [
+        "/",
+        "/about",
+        "/about/",
+        "/disclosures",
+        "/privacy",
+        "/privacy/",
+        "/reviews",
+        "/reviews/",
+        "/shop",
+        "/shop/closet",
+        "/support",
+        "/support#review-gifts-title",
+        "/wishlist"
+      ],
+      "amazonLinkCount": 0,
+      "amazonLinksWithTagParameter": 0
+    }
+  ]
+}

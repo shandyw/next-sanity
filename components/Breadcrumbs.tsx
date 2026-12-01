@@ -1,21 +1,14 @@
 import Link from 'next/link';
 import { siteUrl } from '@/lib/seo';
+import { JsonLd } from './JsonLd';
+import { breadcrumbStructuredData } from '@/lib/structured-data';
 
 export type BreadcrumbItem = { label: string; href: string };
 
 /** Render one compact trail and its matching structured data above page content. */
 export function Breadcrumbs({ items }: { items: [BreadcrumbItem, ...BreadcrumbItem[]] }) {
   const root = siteUrl();
-  const structured = root && {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.label,
-      item: new URL(item.href, root).href,
-    })),
-  };
+  const structured = root ? breadcrumbStructuredData(items, root) : undefined;
 
   return (
     <>
@@ -39,12 +32,7 @@ export function Breadcrumbs({ items }: { items: [BreadcrumbItem, ...BreadcrumbIt
           ))}
         </ol>
       </nav>
-      {structured && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }}
-        />
-      )}
+      <JsonLd data={structured || undefined} />
     </>
   );
 }
