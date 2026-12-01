@@ -1,3 +1,4 @@
+import { prelaunchEnabled } from '@/lib/prelaunch';
 import type { DocumentContent } from '@/lib/types';
 import { CardGrid } from './CardGrid';
 
@@ -22,16 +23,18 @@ export function LatestVerdicts({ reviews }: { reviews: DocumentContent[] }) {
             <p>Honest fit notes. No sugarcoating.</p>
           </div>
         )}
-        {/* <div className="review-checklist" aria-labelledby="checklist-title">
-          <p id="checklist-title">On my review checklist</p>
-          <ol>
-            {['Fit', 'Fabric', 'Comfort'].map((criterion, index) => (
-              <li key={criterion}>
-                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {criterion}
-              </li>
-            ))}
-          </ol>
-        </div> */}
+        {prelaunchEnabled() && (
+          <div className="review-checklist" aria-labelledby="checklist-title">
+            <p id="checklist-title">On my review checklist</p>
+            <ol>
+              {['Fit', 'Fabric', 'Comfort'].map((criterion, index) => (
+                <li key={criterion}>
+                  <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {criterion}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </div>
     </section>
   );

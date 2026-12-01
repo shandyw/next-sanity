@@ -5,7 +5,7 @@ import { ContentImage } from '@/components/ContentImage';
 import { EditorialHero } from '@/components/EditorialHero';
 import { Shannequin } from '@/components/Shannequin';
 import Image from 'next/image';
-// import { RequestBanner } from '@/components/RequestBanner';
+import { RequestBanner } from '@/components/RequestBanner';
 import { Video } from '@/components/Video';
 import { getPageMetadata } from '@/lib/metadata';
 import { ArrowIcon } from '@/components/ArrowIcon';
@@ -18,6 +18,7 @@ import { HomeFeaturedLook } from '@/components/HomeFeaturedLook';
 import { findCategoryIcon } from '@/lib/look-presentation';
 import { HomeReviewCategories } from '@/components/HomeReviewCategories';
 import { homeReviewCategories } from '@/lib/home-review-categories';
+import { prelaunchEnabled } from '@/lib/prelaunch';
 import { hasPlaceholderCopy } from '@/lib/editorial';
 export async function generateMetadata() {
   const settings = await getSettings();
@@ -36,7 +37,7 @@ export default async function Home() {
     getLooks(),
     getSettings(),
   ]);
-  const reviews = allReviews.filter((review) => !hasPlaceholderCopy(review));
+  const reviews = allReviews.filter((review) => prelaunchEnabled() || !hasPlaceholderCopy(review));
   const categories = homeReviewCategories(reviews).map((category) => ({
     ...category,
     media: category.homepageImage?.asset?._ref ? (
@@ -196,6 +197,7 @@ export default async function Home() {
         </section>
       )}
 
+      {prelaunchEnabled() && <RequestBanner content={content} />}
       <Shannequin image={about.shannequinImage} />
       <div className="home-closet">
         <div className="container">

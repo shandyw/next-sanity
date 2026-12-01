@@ -1,6 +1,7 @@
 import 'server-only';
 import { createClient } from 'next-sanity';
 import { draftMode } from 'next/headers';
+import { prelaunchEnabled } from './prelaunch';
 export const configured = Boolean(
   process.env.NEXT_PUBLIC_SANITY_PROJECT_ID && process.env.NEXT_PUBLIC_SANITY_DATASET,
 );
@@ -62,6 +63,8 @@ export async function fetchContent<T>(
     perspective: preview ? 'drafts' : 'published',
     stega: preview,
     token: preview ? process.env.SANITY_API_READ_TOKEN : undefined,
-    ...(preview ? { cache: 'no-store' as const } : { next: { revalidate: 300, tags: ['sanity'] } }),
+    ...(preview || prelaunchEnabled()
+      ? { cache: 'no-store' as const }
+      : { next: { revalidate: 300, tags: ['sanity'] } }),
   });
 }

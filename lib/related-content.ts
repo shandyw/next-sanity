@@ -1,3 +1,4 @@
+import { isTestDocument, prelaunchEnabled } from './prelaunch';
 import { hasPlaceholderCopy } from './editorial';
 export { hasPlaceholderCopy } from './editorial';
 import type { DocumentContent } from './types';
@@ -14,7 +15,7 @@ function publicEditorial(d: {
     !!d.slug?.trim() &&
     !/^(drafts|versions)\./.test(d._id) &&
     !d.demo &&
-    !d.seo?.noindex &&
+    (!d.seo?.noindex || (prelaunchEnabled() && isTestDocument(d))) &&
     !!d.publishedAt &&
     Date.parse(d.publishedAt) <= Date.now()
   );

@@ -15,6 +15,7 @@ import { ContentImage } from '@/components/ContentImage';
 import { getSettings, demoEnabled, getPublicGuides } from '@/lib/content';
 import { getPublishedSaveableIds } from '@/lib/looks';
 import { connection } from 'next/server';
+import { prelaunchEnabled } from '@/lib/prelaunch';
 import { comingSoonEnabled } from '@/lib/coming-soon';
 export async function generateMetadata() {
   const settings = await getSettings();
@@ -49,7 +50,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         Skip to content
       </a>
       <Header
-        hasGuides={guides.length > 0}
+        hasGuides={prelaunchEnabled() || guides.length > 0}
         saveableIds={saveableIds}
         mobileSocials={<SocialLinks settings={settings} className="social-links--mobile-nav" />}
       />
@@ -57,6 +58,12 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       {preview && (
         <aside className="preview-notice">
           Draft preview · <a href="/api/draft/disable">Exit preview</a>
+        </aside>
+      )}
+      {prelaunchEnabled() && (
+        <aside className="preview-notice">
+          Pre-launch testing: records labeled [TEST] contain synthetic fit notes and illustrative
+          images. They are not genuine reviews or product recommendations.
         </aside>
       )}
       {children}
@@ -68,7 +75,11 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <AmazonClickTracking
         enabled={settings.amazonAssociates?.clickEventsEnabled === true && !preview}
       />
-      <Footer demo={demoEnabled} settings={settings} hasGuides={guides.length > 0} />
+      <Footer
+        demo={demoEnabled}
+        settings={settings}
+        hasGuides={prelaunchEnabled() || guides.length > 0}
+      />
       <Dialogs settings={settings} />
       {settings.leadModal?.enabled && settings.leadModal.image && !preview && (
         <LeadModal

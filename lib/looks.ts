@@ -1,3 +1,4 @@
+import { visibleForTesting } from './prelaunch';
 import 'server-only';
 import { cache } from 'react';
 import { draftMode } from 'next/headers';
@@ -76,35 +77,41 @@ const lookFields = `_id,title,"slug":slug.current,description,occasion,published
 export const getLooks = cache(async (): Promise<Look[]> => {
   if (!configured) return [];
   const preview = (await draftMode()).isEnabled;
-  return fetchContent<Look[]>(
-    `*[_type == "look" && defined(slug.current) && ($preview || (defined(publishedAt) && publishedAt <= now()))]
+  return visibleForTesting(
+    await fetchContent<Look[]>(
+      `*[_type == "look" && defined(slug.current) && ($preview || (defined(publishedAt) && publishedAt <= now()))]
       | order(publishedAt desc, _id asc){${lookFields}}`,
-    { preview },
+      { preview },
+    ),
   );
 });
 
 /** Saved Items never includes draft content, even while an editor is previewing. */
 export const getPublishedLooks = cache(async (): Promise<Look[]> =>
   configured
-    ? fetchContent<Look[]>(
-        `*[_type == "look" && defined(slug.current) && defined(publishedAt) && publishedAt <= now()]
+    ? visibleForTesting(
+        await fetchContent<Look[]>(
+          `*[_type == "look" && defined(slug.current) && defined(publishedAt) && publishedAt <= now()]
           | order(publishedAt desc, _id asc){${lookFields}}`,
-        {},
-        false,
+          {},
+          false,
+        ),
       )
     : [],
 );
 
 export const getPublishedFinds = cache(async (): Promise<LookFind[]> =>
   configured
-    ? fetchContent<LookFind[]>(
-        `*[_type == "find" && defined(title)] | order(title asc, _id asc){
+    ? visibleForTesting(
+        await fetchContent<LookFind[]>(
+          `*[_type == "find" && defined(title)] | order(title asc, _id asc){
           _id,title,editorialTitle,description,asin,
           "category":category->{title,"slug":slug.current},
           experienceStatus,amazonUrl,affiliateUrl,affiliateShortLinkVerified,linkStatus
         }`,
-        {},
-        false,
+          {},
+          false,
+        ),
       )
     : [],
 );
@@ -119,7 +126,9 @@ export const getPublishedSaveableIds = cache(async (): Promise<string[]> => {
     {},
     false,
   );
-  return [...result.finds, ...result.looks];
+  return visibleForTesting([...result.finds, ...result.looks].map((_id) => ({ _id }))).map(
+    (d) => d._id,
+  );
 });
 
 export async function getLook(slug: string) {

@@ -15,7 +15,9 @@
     "format:check": "prettier --check .",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:browser": "playwright test",
-    "test:gate": "playwright test --config playwright.coming-soon.config.ts"
+    "test:gate": "playwright test --config playwright.coming-soon.config.ts",
+    "seed:prelaunch": "node --import tsx scripts/prelaunch.ts",
+    "cleanup:prelaunch": "node --import tsx scripts/prelaunch.ts --cleanup"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.3.0",

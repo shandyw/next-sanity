@@ -1,3 +1,4 @@
+import { isTestDocument } from './prelaunch';
 import type { DocumentContent } from './types';
 
 /** Preserve human titles; a Find is a fallback identity, never a fit conclusion. */
@@ -39,6 +40,7 @@ export function hasPlaceholderCopy(
 
 /** Reviews belong to this site's sole reviewer; demo copy is never attributed to her. */
 export function editorialAuthor(d: DocumentContent): { name: string; url?: string } | undefined {
+  if (isTestDocument(d)) return { name: 'Pre-launch test fixture' };
   if (d.demo || hasPlaceholderCopy(d)) return;
   if (d._type === 'review') return { name: 'Shandy', url: '/about' };
   const name = d.author?.name?.trim();

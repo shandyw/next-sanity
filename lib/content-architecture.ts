@@ -1,3 +1,4 @@
+import { isTestDocument, prelaunchEnabled } from './prelaunch';
 import type { PortableTextBlock } from '@portabletext/types';
 import type { ClothingCategory, DocumentContent, Named } from './types';
 import type { Look } from './looks';
@@ -45,7 +46,7 @@ export function publishedEditorial(d: {
     !!d.slug?.trim() &&
     !/^(drafts|versions)\./.test(d._id) &&
     !d.demo &&
-    !d.seo?.noindex &&
+    (!d.seo?.noindex || (prelaunchEnabled() && isTestDocument(d))) &&
     !!d.publishedAt &&
     Date.parse(d.publishedAt) <= Date.now()
   );

@@ -6,6 +6,7 @@ import { configured, fetchContent } from './sanity';
 import type { ClothingCategory, DocumentContent, PageContent, Settings } from './types';
 import { isGuide, guideReady, publicGuide, categoryIndexable } from './content-architecture';
 import demo from './demo.json';
+import { prelaunchEnabled, visibleForTesting } from './prelaunch';
 import { exampleReview, exampleReviewSlug, localDemoReviews } from './demo-review';
 export const demoEnabled =
   process.env.NODE_ENV !== 'production' && process.env.ENABLE_DEMO_CONTENT === 'true';
@@ -19,8 +20,10 @@ export const getDocuments = cache(
         { type, preview },
       );
       return type === 'review'
-        ? localDemoReviews(documents)
-        : documents.filter((d) => preview || !isGuide(d) || guideReady(d));
+        ? localDemoReviews(visibleForTesting(documents))
+        : visibleForTesting(documents).filter(
+            (d) => prelaunchEnabled() || preview || !isGuide(d) || guideReady(d),
+          );
     }
     if (!demoEnabled || type !== 'review') return [];
     return [...demo]
@@ -101,14 +104,16 @@ export const getPublishedClothingCategories = cache(async (): Promise<ClothingCa
 );
 
 export const getPublicGuides = cache(async () =>
-  (await getDocuments('blogPost')).filter(publicGuide),
+  (await getDocuments('blogPost')).filter((d) => prelaunchEnabled() || publicGuide(d)),
 );
 export const getCategoryLinks = cache(async () => {
   const [categories, reviews] = await Promise.all([
     getClothingCategories(),
     getDocuments('review'),
   ]);
-  return categories.filter((category) => categoryIndexable(category, reviews));
+  return categories.filter(
+    (category) => prelaunchEnabled() || categoryIndexable(category, reviews),
+  );
 });
 
 /** Metadata routes must never inherit an editor's draft perspective. */

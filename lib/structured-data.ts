@@ -1,3 +1,4 @@
+import { isTestDocument } from './prelaunch';
 import type { DocumentContent } from './types';
 import { validCanonicalOverride, socialImageUrl } from './seo';
 import {
@@ -77,7 +78,8 @@ export function articleStructuredData(
   base: string,
   root: URL,
 ): ArticleData | undefined {
-  if (d.demo || hasPlaceholderCopy(d) || (isGuide(d) && !guideReady(d))) return;
+  if (isTestDocument(d) || d.demo || hasPlaceholderCopy(d) || (isGuide(d) && !guideReady(d)))
+    return;
   const url =
     validCanonicalOverride(d.seo?.canonicalUrl) ||
     new URL(`${base}/${encodeURIComponent(d.slug)}`, root).href;

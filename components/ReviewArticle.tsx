@@ -178,7 +178,8 @@ export async function ReviewArticle({
             <div className="review-story__header-meta">
               {author && (
                 <div>
-                  Written by <Link href={author.url!}>{author.name}</Link>
+                  Written by{' '}
+                  {author.url ? <Link href={author.url}>{author.name}</Link> : author.name}
                 </div>
               )}
               {d.publishedAt && (

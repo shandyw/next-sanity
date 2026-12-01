@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { prelaunchEnabled } from '@/lib/prelaunch';
 import { notFound } from 'next/navigation';
 import { draftMode } from 'next/headers';
 import { getClothingCategories, getDocuments, getSettings } from '@/lib/content';
@@ -30,7 +31,8 @@ async function categoryContent(slug: string) {
     draftMode(),
   ]);
   const category = categories.find((c) => c.slug === slug);
-  if (!category || (!draft.isEnabled && !categoryReady(category, reviews))) return;
+  if (!category || (!prelaunchEnabled() && !draft.isEnabled && !categoryReady(category, reviews)))
+    return;
   return { category, reviews, ready: categoryReady(category, reviews) };
 }
 export async function generateMetadata({ params }: Props) {
