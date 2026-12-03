@@ -7,8 +7,6 @@ const config: NextConfig = {
     tsconfigPath: process.env.PLAYWRIGHT_DIST_DIR ? 'tsconfig.playwright.json' : 'tsconfig.json',
   },
   devIndicators: false,
-  // Ship page styles with HTML so first paint does not wait for a CSS request.
-  experimental: { inlineCss: true },
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
   },
