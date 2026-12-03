@@ -214,5 +214,5 @@ test('published-guide navigation stays accessible and fits desktop and mobile wi
   await page.evaluate(() =>
     (window as unknown as { renderHeader: (shown: boolean) => void }).renderHeader(false),
   );
-  await expect(page.getByRole('link', { name: 'Blog');
+  await expect(page.getByRole('link', { name: 'Blog', exact: true })).toHaveCount(0);
 });
