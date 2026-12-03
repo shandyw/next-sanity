@@ -37,7 +37,7 @@ export function Footer({
             </li>
             {hasGuides && (
               <li>
-                <a href="/blog">Style & Fit Guides</a>
+                <a href="/blog">Blog</a>
               </li>
             )}
             <li>

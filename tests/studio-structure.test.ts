@@ -73,7 +73,7 @@ test('Studio keeps editorial content, Finds, AI models, and website settings org
   );
   assert.deepEqual(
     root.children?.[0].childEntry?.children?.map((item) => item.label),
-    ['Reviews', 'Shop the Looks', 'Guides & Blog Posts'],
+    ['Reviews', 'Shop the Looks', 'Guides & Blog'],
   );
   assert.equal(root.children?.[1].childEntry?.children?.[0].label, 'Quick Add Find');
   assert.ok(

@@ -35,7 +35,7 @@ export function ReviewPreview({
         ))}
       />
       {item.brand?.title?.trim() && <p className="review-card__eyebrow">{item.brand.title}</p>}
-      <Heading className="review-card__title headline-lg">
+      <Heading className="review-card__title headline-md">
         <a className="review-card__title-link" href={href}>
           <span className="review-preview__title-backing">{title}</span>
         </a>

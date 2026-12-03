@@ -3,7 +3,7 @@ import type { DocumentContent } from '@/lib/types';
 
 export function GuideLinks({
   guides,
-  title = 'Related style and fit guides',
+  title = 'Related blog posts',
 }: {
   guides: DocumentContent[];
   title?: string;

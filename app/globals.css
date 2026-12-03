@@ -517,9 +517,11 @@ textarea:focus-visible {
 
 .headline-lg {
   font-size: clamp(36px, 2.2vw + 1rem, 48px);
+  line-height: 1.2;
 }
 .headline-md {
   font-size: clamp(21px, 1.5vw + 1rem, 28px);
+  line-height: 1.2;
 }
 .body-lg {
   font-size: clamp(16px, 0.7vw + 1rem, 19px);
@@ -1584,7 +1586,7 @@ body,
 
 .review-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px 20px;
+  gap: 50px 40px;
 }
 .review-card[hidden] {
   display: none;
@@ -1826,7 +1828,7 @@ select,
 }
 .reviews-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 50px 20px;
+  gap: 50px 40px;
 }
 .reviews-grid .review-card__media {
   aspect-ratio: 1.08 / 1;
@@ -1947,7 +1949,11 @@ select,
   min-height: 44px;
   min-width: 44px;
 }
-.page-link.is-current {
+.page-link:hover {
+  text-decoration: underline;
+}
+.page-link.is-current,
+.page-link[aria-current='page'] {
   background: var(--color-primary);
   color: var(--color-primary-button-ink);
 }
@@ -4412,6 +4418,9 @@ summary:focus-visible,
   overflow-wrap: anywhere;
   pointer-events: none;
 }
+.page-blog .review-preview .review-card__title {
+  margin: var(--space-md) 0;
+}
 .review-preview .review-card__title-link {
   pointer-events: auto;
 }
@@ -5907,13 +5916,13 @@ summary:focus-visible,
 }
 .home-categories__large-icon {
   position: absolute;
-  top: var(--space-lg);
-  right: var(--space-lg);
+  top: var(--space-md);
+  right: var(--space-md);
   width: min(35%, 200px);
   height: auto;
-  opacity: 0.1;
+  opacity: 0.05;
   pointer-events: none;
-  rotate: 15deg;
+  /* rotate: 15deg; */
 }
 
 .home-categories__actions {
@@ -6062,14 +6071,12 @@ summary:focus-visible,
 }
 .home-look-carousel__image {
   background: var(--color-surface);
-  outline: 2px solid transparent;
-  outline-offset: 2px;
   transition: outline-color 150ms ease;
 }
-.home-look-carousel__image:hover,
+/* .home-look-carousel__image:hover,
 .home-look-carousel__image:focus-visible {
   outline-color: #f5417b;
-}
+} */
 .home-looks .home-look-carousel__image img,
 .home-looks .home-look-carousel__image .image-placeholder {
   display: block;
@@ -6078,8 +6085,14 @@ summary:focus-visible,
   object-fit: cover;
   background: #f5f2ef;
 }
-.home-looks .home-look-carousel__image:hover img {
-  transform: none;
+.home-looks .home-look-carousel__image img {
+  transition: transform 420ms ease;
+}
+@media (hover: hover) {
+  .home-looks .home-look-carousel__image:hover img,
+  .home-looks .home-look-carousel__image:focus-visible img {
+    transform: scale(1.03);
+  }
 }
 .home-look-carousel__copy {
   padding-block: var(--space-md) 0;
@@ -6138,6 +6151,13 @@ summary:focus-visible,
   .home-look-carousel__image,
   .home-look-carousel__controls button {
     transition: none;
+  }
+  .home-looks .home-look-carousel__image img {
+    transition: none;
+  }
+  .home-looks .home-look-carousel__image:hover img,
+  .home-looks .home-look-carousel__image:focus-visible img {
+    transform: none;
   }
 }
 .home-support__grid {

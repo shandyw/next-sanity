@@ -11,7 +11,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const result = browse(all, params);
   const seo = archiveSeo('/blog', params, result.page, all.length === 0);
   return getPageMetadata(
-    'Plus-Size Style & Fit Guides' + (result.page > 1 ? ` — Page ${result.page}` : ''),
+    'Blog' + (result.page > 1 ? ` — Page ${result.page}` : ''),
     'Explore original plus-size fit guides, styling advice and fashion stories, with links to relevant reviews and outfit inspiration.',
     seo.path,
     seo.noindex,

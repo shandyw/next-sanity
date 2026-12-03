@@ -57,9 +57,8 @@ export async function Article({
   return (
     <main id="main" className="container">
       <nav className="review-detail__breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a> /{' '}
-        <a href={returnTo}>{base === '/blog' ? 'Style & Fit Guides' : 'Reviews'}</a> /{' '}
-        <span aria-current="page">{title}</span>
+        <a href="/">Home</a> / <a href={returnTo}>{base === '/blog' ? 'Blog Posts' : 'Reviews'}</a>{' '}
+        / <span aria-current="page">{title}</span>
       </nav>
       <EditorialHero
         title={title}
@@ -155,7 +154,7 @@ export async function Article({
             ? breadcrumbStructuredData(
                 [
                   { label: 'Home', href: '/' },
-                  { label: 'Style & Fit Guides', href: '/blog' },
+                  { label: 'Blog', href: '/blog' },
                   { label: title, href: `/blog/${encodeURIComponent(d.slug)}` },
                 ],
                 root,

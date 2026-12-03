@@ -68,7 +68,7 @@ export function Archive({
   return (
     <main id="main" className="reviews-page container">
       <EditorialHero
-        title={blog ? 'Style & Fit Guides' : kind === 'favorites' ? 'My Faves' : 'Fashion Reviews'}
+        title={blog ? 'Blog' : kind === 'favorites' ? 'My Faves' : 'Fashion Reviews'}
         mainPhoto={heroPhotos?.mainPhoto}
         smallPhoto={heroPhotos?.smallPhoto}
         intro={

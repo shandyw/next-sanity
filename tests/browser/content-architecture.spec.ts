@@ -201,7 +201,7 @@ test('published-guide navigation stays accessible and fits desktop and mobile wi
     );
     const toggle = page.getByRole('button', { name: 'Open menu', exact: true });
     if (await toggle.isVisible()) await toggle.click();
-    const guideLink = page.getByRole('link', { name: 'Style Guides', exact: true });
+    const guideLink = page.getByRole('link', { name: 'Blog', exact: true });
     await expect(guideLink).toBeVisible();
     await expect(guideLink).toHaveAttribute('href', '/blog');
     await expect(guideLink).toHaveAttribute('aria-current', 'page');
@@ -214,5 +214,5 @@ test('published-guide navigation stays accessible and fits desktop and mobile wi
   await page.evaluate(() =>
     (window as unknown as { renderHeader: (shown: boolean) => void }).renderHeader(false),
   );
-  await expect(page.getByRole('link', { name: 'Style Guides', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Blog');
 });

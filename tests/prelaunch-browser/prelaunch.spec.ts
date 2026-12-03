@@ -77,7 +77,7 @@ test('homepage navigation, review categories, Looks carousel and restored reques
   await expect(
     page
       .getByRole('navigation', { name: 'Primary', exact: true })
-      .getByRole('link', { name: 'Style Guides' }),
+      .getByRole('link', { name: 'Blog' }),
   ).toBeVisible();
   await expect(page.locator('.home-categories')).toBeVisible();
   await expect(page.locator('.home-look-carousel__slide')).toHaveCount(14);

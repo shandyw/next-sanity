@@ -93,13 +93,13 @@ export function Header({
                   About
                 </a>
               </li>
-              {hasGuides && (
+              {/* {hasGuides && (
                 <li>
                   <a href="/blog" aria-current={activeSection === 'guides' ? 'page' : undefined}>
-                    Style Guides
+                    Blog
                   </a>
                 </li>
-              )}
+              )} */}
             </ul>
 
             <div className="nav-actions">
