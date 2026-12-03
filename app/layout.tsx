@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Script>
         <Script
           async
-          src="https://www.googletagmanager.com/gtm.js?id=KGRT7XBK"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-KGRT7XBK"
           strategy="afterInteractive"
         />
         <Suspense fallback={null}>
