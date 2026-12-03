@@ -46,8 +46,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${bodyFont.variable} ${editorialSerif.variable} ${editorialScript.variable}`}
     >
-      <body>
-        <Script id="google-tag-init" strategy="afterInteractive">
+      <head>
+        <Script id="google-tag-init" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -57,8 +57,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script
           async
           src="https://www.googletagmanager.com/gtm.js?id=GTM-KGRT7XBK"
-          strategy="afterInteractive"
+          strategy="beforeInteractive"
         />
+      </head>
+      <body>
         <Suspense fallback={null}>
           <BodyPageClass />
         </Suspense>
